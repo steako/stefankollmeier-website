@@ -1,0 +1,134 @@
+---
+interface Pillar {
+  number: string;
+  label: string;
+  title: string;
+  highlight?: boolean;
+  items: { lead?: string; text: string }[];
+  note: string;
+}
+
+const pillars: Pillar[] = [
+  {
+    number: '01',
+    label: '01 / SYSTEMISCHE ORGANISATIONSENTWICKLUNG & FÜHRUNG',
+    title: 'Klarheit in Struktur, Führung & Wandel',
+    items: [
+      {
+        text: 'Team- & Führungsteamentwicklung (Struktur, Rollen, Entscheidungen, Kultur, Konflikte)',
+      },
+      {
+        text: 'Coaching & Führungskräftetraining (inkl. Live-Simulation herausfordernder Gespräche)',
+      },
+      {
+        text: 'Konzeption & Moderation von Großgruppenformaten (50–300 Teilnehmende, Offsites, Transformations-Kick-Offs)',
+      },
+    ],
+    note: 'Analytische Schärfe trifft systemisches Verständnis.',
+  },
+  {
+    number: '02',
+    label: '02 / APPLIED IMPROVISATION & SERIOUS GAMES',
+    title: 'Kompetenzen im Tun erfahrbar machen',
+    items: [
+      {
+        text: 'Erlebnisbasierte Workshops zu Führung, Agilität, Change, Komplexität & Zusammenarbeit',
+      },
+      {
+        text: 'Forumtheater für Change Management und Konfliktmanagement',
+      },
+      {
+        text: 'Kooperative Spiele (z. B. Space Ship Challenge), interaktive Krimis, Walking Acts & Rent-A-Persona (Live-Personas für Ideation & Kundenzentrierung)',
+      },
+    ],
+    note: 'Spielerisch in der Form, präzise in der Wirkung.',
+  },
+  {
+    number: '03',
+    label: '03 / SCIENCE- & TECHNIK-KOMMUNIKATION',
+    title: 'Forschung, KI & Technologie greifbar machen',
+    highlight: true,
+    items: [
+      {
+        lead: 'Science Stories:',
+        text: 'Komplexe Forschung und Technologie erlebbar machen (z. B. interaktive Performances mit Merck)',
+      },
+      {
+        lead: 'AI Immersion („Wir bauen eine KI“):',
+        text: 'Teilnehmende werden selbst zum neuronalen Netz und erleben intuitiv, wie Sprach- und Diffusionsmodelle funktionieren – und warum sie halluzinieren',
+      },
+      {
+        lead: 'B2B, Business-to-Science & Kultur:',
+        text: 'Aufbereitung komplexer Inhalte, Interviews mit Forschenden, Konferenz- & Podiumsmoderation sowie Wissenschaftstheater',
+      },
+    ],
+    note: 'Besonderer Schwerpunkt für Tech, F&E & Öffentlichkeit.',
+  },
+];
+---
+
+<section id="leistungen" class="border-b border-line bg-paper py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="max-w-3xl">
+      <p class="font-mono text-xs font-medium tracking-[0.18em] text-petrol uppercase">
+        01 / Drei Feldstärken — ein Ansatz
+      </p>
+      <h2 class="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.5rem]">
+        Zwischen Organisation, Bühne und Wissenschaft.
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-slate sm:text-lg">
+        Ob im Führungskreis, in der Produktentwicklung oder auf einer Forschungskonferenz:
+        Komplexe Themen gewinnen Klarheit, wenn Analyse und unmittelbare Erfahrung zusammenspielen.
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      {
+        pillars.map((pillar) => (
+          <article
+            class:list={[
+              'flex h-full flex-col rounded-sm border bg-surface p-8 transition-colors duration-200',
+              pillar.highlight
+                ? 'border-petrol/40 border-t-[3px] border-t-petrol'
+                : 'border-line border-t-[3px] border-t-line hover:border-petrol/30',
+            ]}
+          >
+            <p class:list={[
+              'font-mono text-[11px] font-medium tracking-[0.14em] uppercase',
+              pillar.highlight ? 'text-petrol' : 'text-slate',
+            ]}>
+              {pillar.label}
+            </p>
+            <h3 class="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.01em] text-ink">
+              {pillar.title}
+            </h3>
+
+            <ul class="mt-6 space-y-4 text-[15px] leading-relaxed text-slate">
+              {pillar.items.map((item) => (
+                <li class="flex gap-3">
+                  <span
+                    class:list={[
+                      'mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full',
+                      pillar.highlight ? 'bg-ochre' : 'bg-petrol',
+                    ]}
+                    aria-hidden="true"
+                  ></span>
+                  <span>
+                    {item.lead && (
+                      <strong class="font-semibold text-ink">{item.lead} </strong>
+                    )}
+                    {item.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <p class="mt-auto border-t border-line pt-5 mt-8 font-mono text-[11px] tracking-[0.06em] text-slate">
+              {pillar.note}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

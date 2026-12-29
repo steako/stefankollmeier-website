@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT_EMAIL } from '../data/workshops';
+---
+
+<BaseLayout
+  title="Datenschutz — Stefan Kollmeier"
+  description="Datenschutzerklärung für die rein statische Website stefankollmeier.de."
+  canonicalPath="/datenschutz"
+>
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-3xl px-6 lg:px-10">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.14em] text-petrol uppercase transition-colors hover:text-petrol-hover"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Zurück zur Startseite</span>
+      </a>
+
+      <header class="mt-8 border-b border-line pb-8">
+        <p class="font-mono text-xs tracking-[0.18em] text-slate uppercase">
+          Rechtliches // DSGVO
+        </p>
+        <h1 class="mt-3 font-display text-4xl font-bold tracking-[-0.02em] text-ink sm:text-5xl">
+          Datenschutz
+        </h1>
+      </header>
+
+      <div class="mt-10 space-y-10 text-base leading-relaxed text-slate">
+        <section>
+          <h2 class="font-display text-xl font-semibold text-ink">
+            1. Verantwortliche Stelle
+          </h2>
+          <p class="mt-3">
+            <strong class="font-semibold text-ink">Stefan Kollmeier</strong><br />
+            Trierer Str. 7c<br />
+            64293 Darmstadt<br />
+            Deutschland<br />
+            E-Mail:{' '}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              class="font-medium text-petrol underline decoration-petrol/35 underline-offset-4 transition-colors hover:text-petrol-hover"
+            >
+              {CONTACT_EMAIL}
+            </a>
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-semibold text-ink">
+            2. Grundsätzliches, Cookies &amp; Tracking
+          </h2>
+          <p class="mt-3">
+            Diese Website ist eine rein statische Informationsseite. Wir setzen keine
+            Analyse-Tools, kein Tracking, keine Werbe-Pixel und keine nicht-technischen Cookies ein.
+            Es werden keine Benutzerkonten oder Kontaktformulare mit externem Backend betrieben.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-semibold text-ink">
+            3. Hosting (Cloudflare Pages) &amp; Server-Logfiles
+          </h2>
+          <p class="mt-3">
+            Diese Website wird über Cloudflare Pages (Cloudflare, Inc., 101 Townsend St, San
+            Francisco, CA 94107, USA bzw. Cloudflare Germany GmbH, Rosental 7, 80331 München)
+            bereitgestellt. Beim Aufruf der Website verarbeitet der Hoster technisch erforderliche
+            Verbindungsdaten (z. B. IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene URL,
+            Browsertyp und Betriebssystem), um die Website sicher und zuverlässig auszuliefern und
+            vor Missbrauch zu schützen.
+          </p>
+          <p class="mt-3">
+            Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und effizienten
+            Bereitstellung dieses Online-Angebots gemäß Art. 6 Abs. 1 lit. f DSGVO.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-semibold text-ink">
+            4. Lokal eingebundene Schriftarten
+          </h2>
+          <p class="mt-3">
+            Alle auf dieser Website verwendeten Schriftarten (
+            <code class="rounded-sm bg-stone px-1.5 py-0.5 font-mono text-sm text-ink">Space Grotesk</code>,{' '}
+            <code class="rounded-sm bg-stone px-1.5 py-0.5 font-mono text-sm text-ink">Inter</code>{' '}
+            und{' '}
+            <code class="rounded-sm bg-stone px-1.5 py-0.5 font-mono text-sm text-ink">JetBrains Mono</code>
+            ) werden lokal vom eigenen Server ausgeliefert (SIL Open Font License). Es findet beim
+            Seitenaufruf <strong class="font-semibold text-ink">keine Verbindung zu Google Fonts</strong>{' '}
+            oder anderen externen Schrift-CDNs statt.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-semibold text-ink">
+            5. Kontaktaufnahme per E-Mail
+          </h2>
+          <p class="mt-3">
+            Wenn Sie uns per E-Mail (z. B. an{' '}
+            <code class="rounded-sm bg-stone px-1.5 py-0.5 font-mono text-sm text-ink">{CONTACT_EMAIL}</code>
+            ) kontaktieren — etwa für eine Beratungs- oder Workshop-Anfrage —, werden die von Ihnen
+            übermittelten Angaben (insbesondere Ihre E-Mail-Adresse, Ihr Name sowie der Inhalt Ihrer
+            Nachricht) zum Zweck der Bearbeitung und für mögliche Rückfragen verarbeitet und
+            gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen)
+            bzw. Art. 6 Abs. 1 lit. f DSGVO.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-semibold text-ink">
+            6. Externe Links
+          </h2>
+          <p class="mt-3">
+            Unsere Website enthält Verlinkungen zu externen Plattformen (u. a. LinkedIn,
+            ai-theatre.com und rent-a-persona.de). Beim Anklicken eines externen Links verlassen
+            Sie diese Website; für die Datenverarbeitung auf den Zielseiten gelten die jeweiligen
+            Datenschutzerklärungen der Betreiber.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-semibold text-ink">
+            7. Ihre Rechte nach der DSGVO
+          </h2>
+          <p class="mt-3">
+            Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf
+            Auskunft über Ihre gespeicherten personenbezogenen Daten (Art. 15 DSGVO), Berichtigung
+            (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18
+            DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch gegen die Verarbeitung
+            (Art. 21 DSGVO). Zudem steht Ihnen ein Beschwerderecht bei einer zuständigen
+            Datenschutzaufsichtsbehörde zu.
+          </p>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

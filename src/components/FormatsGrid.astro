@@ -1,0 +1,166 @@
+---
+import { formats, formatFilters } from '../data/formats';
+
+const categoryStyles: Record<string, string> = {
+  organisation: 'border-petrol/25 bg-petrol/5 text-petrol',
+  improv: 'border-ochre/35 bg-ochre/10 text-ochre-dark',
+  science: 'border-ink/20 bg-stone text-ink',
+};
+---
+
+<section id="formate" class="border-b border-line bg-paper py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-medium tracking-[0.18em] text-petrol uppercase">
+          03 / Ausgewählte Formate &amp; Methoden
+        </p>
+        <h2 class="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.5rem]">
+          Maßgeschneiderte Formate für Teams, Bühnen &amp; Großgruppen.
+        </h2>
+      </div>
+      <p class="font-mono text-xs tracking-[0.1em] text-slate">
+        <span id="formats-visible-count" class="font-medium text-ink">{formats.length}</span> von {formats.length} Formaten
+      </p>
+    </div>
+
+    <!-- Editorial Practice Photo Pair -->
+    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+      <figure class="overflow-hidden rounded-sm border border-line bg-surface">
+        <div class="aspect-[16/10] w-full overflow-hidden bg-stone">
+          <img
+            src="/images/live/applied-improv-live.webp"
+            alt="Applied Improvisation und Forumtheater live im Unternehmensraum"
+            width="1200"
+            height="750"
+            class="h-full w-full object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="border-t border-line px-4 py-2.5 font-mono text-[10px] tracking-[0.12em] text-slate uppercase">
+          Applied Improvisation &amp; Forumtheater — live im Raum
+        </figcaption>
+      </figure>
+
+      <figure class="overflow-hidden rounded-sm border border-line bg-surface">
+        <div class="aspect-[16/10] w-full overflow-hidden bg-stone">
+          <img
+            src="/images/live/serious-games-table.webp"
+            alt="Kooperatives Brett- und Kartenspiel als Serious Game im Workshop"
+            width="1200"
+            height="750"
+            class="h-full w-full object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="border-t border-line px-4 py-2.5 font-mono text-[10px] tracking-[0.12em] text-slate uppercase">
+          Serious Games — kooperative Spielformate im Workshop
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Filter Tabs (Vanilla JS, zero heavy bundle) -->
+    <div
+      class="mt-10 flex flex-wrap gap-2.5"
+      role="group"
+      aria-label="Formate nach Kategorie filtern"
+    >
+      {
+        formatFilters.map((filter, idx) => (
+          <button
+            type="button"
+            data-format-filter={filter.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'format-filter-btn cursor-pointer rounded-sm border px-4 py-2 font-mono text-xs tracking-[0.06em] transition-colors duration-150',
+              idx === 0
+                ? 'border-petrol bg-petrol font-medium text-surface'
+                : 'border-line bg-surface text-slate hover:border-petrol hover:text-ink',
+            ]}
+          >
+            {filter.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Cards Grid -->
+    <div id="formats-grid" class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        formats.map((item) => (
+          <article
+            data-format-category={item.category}
+            class="format-card flex h-full flex-col rounded-sm border border-line bg-surface p-6 transition-colors duration-200 hover:border-petrol/40"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <span
+                class:list={[
+                  'inline-flex rounded-sm border px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.1em] uppercase',
+                  categoryStyles[item.category],
+                ]}
+              >
+                {item.categoryLabel}
+              </span>
+              <span class="shrink-0 font-mono text-[11px] text-slate">
+                {item.scale}
+              </span>
+            </div>
+
+            <h3 class="mt-4 font-display text-lg font-semibold leading-snug tracking-[-0.01em] text-ink">
+              {item.title}
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate">
+              {item.summary}
+            </p>
+
+            <p class="mt-auto pt-5 font-mono text-[10px] tracking-[0.08em] text-slate uppercase">
+              Zielgruppe: <span class="text-ink/80">{item.audience}</span>
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.format-filter-btn'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.format-card'));
+  const countEl = document.getElementById('formats-visible-count');
+
+  function applyFilter(selected: string) {
+    let visible = 0;
+
+    buttons.forEach((btn) => {
+      const isActive = btn.dataset.formatFilter === selected;
+      btn.setAttribute('aria-pressed', String(isActive));
+      btn.classList.toggle('border-petrol', isActive);
+      btn.classList.toggle('bg-petrol', isActive);
+      btn.classList.toggle('text-surface', isActive);
+      btn.classList.toggle('font-medium', isActive);
+      btn.classList.toggle('border-line', !isActive);
+      btn.classList.toggle('bg-surface', !isActive);
+      btn.classList.toggle('text-slate', !isActive);
+      btn.classList.toggle('hover:border-petrol', !isActive);
+      btn.classList.toggle('hover:text-ink', !isActive);
+    });
+
+    cards.forEach((card) => {
+      const matches = selected === 'all' || card.dataset.formatCategory === selected;
+      card.classList.toggle('hidden', !matches);
+      if (matches) visible += 1;
+    });
+
+    if (countEl) {
+      countEl.textContent = String(visible);
+    }
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyFilter(btn.dataset.formatFilter ?? 'all');
+    });
+  });
+</script>

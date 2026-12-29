@@ -1,0 +1,136 @@
+---
+import { clients } from '../data/clients';
+
+const qualifications = [
+  'Dipl.-Wirtschaftsingenieur (TU Darmstadt)',
+  'Zertifizierter Systemischer Organisationsentwickler',
+  'Agile Coach',
+  'UX Designer / Design Thinking Practitioner',
+  'Certified Applied Improvisation Practitioner',
+];
+
+const milestones = [
+  {
+    value: '15+ Jahre',
+    label: 'Konzern-, Operations-, Controlling- & Strategieerfahrung',
+  },
+  {
+    value: '2 Festivals',
+    label: 'Organisation internationaler Impro-Festivals',
+  },
+  {
+    value: '3 Konferenzen',
+    label: 'Applied-Improvisation-Konferenzen mitorganisiert',
+  },
+  {
+    value: 'Weltweit',
+    label: 'Netzwerk an professionellen Theaterkünstler:innen',
+  },
+];
+---
+
+<section id="ueber-mich" class="border-b border-line bg-paper py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="max-w-3xl">
+      <p class="font-mono text-xs font-medium tracking-[0.18em] text-petrol uppercase">
+        05 / Über mich &amp; Profil
+      </p>
+      <h2 class="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.5rem]">
+        Analytisch ausgebildet. Auf der Bühne erprobt. Systemisch unterwegs.
+      </h2>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Left Column: Background & Qualifications -->
+      <div class="lg:col-span-6">
+        <h3 class="font-mono text-[11px] font-medium tracking-[0.16em] text-slate uppercase">
+          Hintergrund &amp; Qualifikationen
+        </h3>
+        <p class="mt-4 text-base leading-relaxed text-slate">
+          Was meine Arbeit prägt, ist das bewusste Verbinden zweier Welten: der strukturierten
+          Steuerungslogik großer Organisationen und der offenen, reaktionsschnellen Intelligenz
+          des angewandten Improvisationstheaters. So entstehen Formate, die in Geschäftsführung,
+          Fachbereichen, Forschung und Kultur gleichermaßen auf Resonanz stoßen.
+        </p>
+
+        <ul class="mt-7 divide-y divide-line border-t border-b border-line">
+          {
+            qualifications.map((item) => (
+              <li class="flex items-center gap-3 py-3.5 text-[15px] font-medium text-ink">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-petrol" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Right Column: Experience & Network -->
+      <div class="lg:col-span-6">
+        <h3 class="font-mono text-[11px] font-medium tracking-[0.16em] text-slate uppercase">
+          Erfahrung &amp; Netzwerk
+        </h3>
+        <p class="mt-4 text-base leading-relaxed text-slate">
+          Über 15 Jahre Konzern- und Projekterfahrung bilden das Fundament für realistische,
+          anschlussfähige Konzepte. Für größere Simulationen, Forumtheater oder mehrsprachige
+          Produktionen greife ich auf ein gewachsenes, weltweites Netzwerk erfahrener
+          Theaterkünstler:innen, Trainer:innen und Musiker:innen zurück.
+        </p>
+
+        <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {
+            milestones.map((item) => (
+              <div class="rounded-sm border border-line bg-surface p-5">
+                <p class="font-display text-2xl font-bold tracking-[-0.02em] text-petrol">
+                  {item.value}
+                </p>
+                <p class="mt-1.5 text-sm leading-snug text-slate">
+                  {item.label}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Clients & Partners Bar -->
+    <div class="mt-20 border-t border-line pt-12">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
+        <h3 class="font-mono text-[11px] font-medium tracking-[0.16em] text-slate uppercase">
+          Ausgewählte Kunden &amp; Partner
+        </h3>
+        <p class="font-mono text-[10px] tracking-[0.1em] text-slate">
+          Wirtschaft · Wissenschaft · Kultur
+        </p>
+      </div>
+
+      <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
+        {
+          clients.map((client) => (
+            <div class="flex flex-col items-center justify-between rounded-sm border border-line bg-surface p-5 text-center transition-colors duration-200 hover:border-petrol/30">
+              <div class="flex h-14 w-full items-center justify-center">
+                {client.logoPath ? (
+                  <img
+                    src={client.logoPath}
+                    alt={`${client.name} Logo`}
+                    class="max-h-12 max-w-[155px] object-contain opacity-80 grayscale transition-all duration-200 hover:opacity-100 hover:grayscale-0"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <p class="font-display text-[15px] font-semibold leading-tight text-ink">
+                    {client.name}
+                  </p>
+                )}
+              </div>
+              <p class="mt-3 font-mono text-[10px] leading-snug text-slate">
+                {client.sector}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

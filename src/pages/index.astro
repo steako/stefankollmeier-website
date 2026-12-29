@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Pillars from '../components/Pillars.astro';
+import ScienceFocus from '../components/ScienceFocus.astro';
+import FormatsGrid from '../components/FormatsGrid.astro';
+import WorkshopsTeaser from '../components/WorkshopsTeaser.astro';
+import AiTheatreSection from '../components/AiTheatreSection.astro';
+import AboutSection from '../components/AboutSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { buildHomeSchema } from '../data/schema';
+
+const jsonLd = buildHomeSchema();
+---
+
+<BaseLayout
+  title="Stefan Kollmeier — Systemische Organisationsentwicklung, Applied Improvisation & Science-Kommunikation"
+  description="Stefan Kollmeier begleitet Unternehmen, Führungsteams und Wissenschaftsinstitutionen mit systemischer Organisationsentwicklung, Applied Improvisation, Serious Games und Science- & Technik-Kommunikation."
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <Hero />
+  <Pillars />
+  <ScienceFocus />
+  <FormatsGrid />
+  <WorkshopsTeaser />
+  <AiTheatreSection />
+  <AboutSection />
+  <ContactSection />
+</BaseLayout>

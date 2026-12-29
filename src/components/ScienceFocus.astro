@@ -1,0 +1,96 @@
+---
+const contexts = [
+  {
+    index: '01',
+    tag: 'B2B & Corporate Tech',
+    image: '/images/live/ai-immersion.webp',
+    alt: 'AI Immersion — Menschen bilden ein neuronales Netz von Input zu Output',
+    title: 'Technologien intern & bei Kunden greifbar machen',
+    description:
+      'Künstliche Intelligenz, Datenplattformen, Automatisierung und komplexe Produktstrategien übersetzen wir in Formate, die Fachbereiche, Management und Kunden unmittelbar verstehen und diskutieren können.',
+    examples: ['AI Immersion für Führungsteams', 'Produkt- & Technologie-Storytelling', 'Change-Begleitung bei Tech-Rollouts'],
+  },
+  {
+    index: '02',
+    tag: 'Business-to-Science',
+    image: '/images/live/konferenz-moderation.webp',
+    alt: 'Podiums- und Konferenzmoderation auf großer Bühne',
+    title: 'Brücken bauen zwischen Forschung, Industrie & Anwendung',
+    description:
+      'Forschungsergebnisse und industrielle Fragestellungen sprechen oft unterschiedliche Sprachen. Ich entwickle Transfer-Formate, führe präzise Interviews mit Forschenden und moderiere Symposien auf Augenhöhe.',
+    examples: ['Transfer-Workshops F&E ↔ Business', 'Konferenz- & Podiumsmoderation', 'Wissenschafts-Interviews & Keynotes'],
+  },
+  {
+    index: '03',
+    tag: 'Kultur & Öffentlichkeit',
+    image: '/images/live/wissenschaftstheater-buehne.webp',
+    alt: 'Ensemble im Scheinwerferlicht beim Wissenschafts- und Improvisationstheater',
+    title: 'Wissenschaftstheater & lebendige Wissensräume',
+    description:
+      'Auf Festival-, Theater- und Museumsbühnen entstehen interaktive Performances, die aktuelle Fragen zu Forschung, Gesellschaft und KI für ein breites Publikum sinnlich, klug und nahbar eröffnen.',
+    examples: ['Science Stories live auf der Bühne', 'Theatrale Turing Tests mit Gästen', 'Festivals & Kulturkooperationen'],
+  },
+];
+---
+
+<section id="science-tech" class="border-b border-line bg-stone py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="grid grid-cols-1 gap-8 border-b border-line pb-12 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-8">
+        <p class="font-mono text-xs font-medium tracking-[0.18em] text-petrol uppercase">
+          02 / Fokus: Science- &amp; Technik-Kommunikation
+        </p>
+        <h2 class="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.5rem]">
+          Wissenschaft präzise erzählen — ohne sie zu vereinfachen.
+        </h2>
+      </div>
+      <div class="lg:col-span-4 lg:text-right">
+        <p class="text-sm leading-relaxed text-slate sm:text-base">
+          Als Wirtschaftsingenieur und Impro-Performer verbinde ich technisches Verständnis mit
+          szenischer Dramaturgie — von F&amp;E-Abteilungen bis zum Kulturfestival.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-10">
+      {
+        contexts.map((ctx) => (
+          <div class="flex flex-col border-b border-line pb-8 last:border-b-0 last:pb-0 md:border-b-0 md:pb-0">
+            <div class="mb-6 aspect-[16/10] w-full overflow-hidden rounded-sm border border-line bg-paper">
+              <img
+                src={ctx.image}
+                alt={ctx.alt}
+                width="1200"
+                height="750"
+                class="h-full w-full object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="flex items-center gap-3 font-mono text-[11px] tracking-[0.16em] uppercase">
+              <span class="font-medium text-ochre-dark">{ctx.index} /</span>
+              <span class="text-petrol">{ctx.tag}</span>
+            </div>
+            <h3 class="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.01em] text-ink">
+              {ctx.title}
+            </h3>
+            <p class="mt-4 text-[15px] leading-relaxed text-slate">
+              {ctx.description}
+            </p>
+            <div class="mt-auto pt-6">
+              <ul class="space-y-2 border-t border-line pt-5 font-mono text-[11px] tracking-[0.04em] text-ink/85">
+                {ctx.examples.map((example) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-petrol" aria-hidden="true">—</span>
+                    <span>{example}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

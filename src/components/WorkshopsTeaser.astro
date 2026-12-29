@@ -1,0 +1,79 @@
+---
+import { workshops } from '../data/workshops';
+
+const teaserWorkshops = workshops.slice(0, 3);
+---
+
+<section id="workshops-2027" class="border-b border-line bg-stone py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-medium tracking-[0.18em] text-ochre-dark uppercase">
+          Offene Workshops 2027 — Darmstadt
+        </p>
+        <h2 class="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.5rem]">
+          Werkstatt für Präsenz, Moderation &amp; KI.
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-slate">
+          Feste Samstags-Workshops und kompakte After-Work-Formate in kleiner Gruppe — u. a. im
+          Atelier von Kultur einer Digitalstadt in Darmstadt.
+        </p>
+      </div>
+
+      <a
+        href="/workshops"
+        class="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-sm bg-petrol px-5 py-3 text-sm font-semibold text-surface transition-colors duration-200 hover:bg-petrol-hover lg:self-auto"
+      >
+        <span>Alle Termine &amp; Infos 2027</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+      {
+        teaserWorkshops.map((ws) => (
+          <article class="flex h-full flex-col rounded-sm border border-line bg-surface p-6 transition-colors duration-200 hover:border-petrol/40">
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                class:list={[
+                  'inline-flex rounded-sm px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.12em] uppercase',
+                  ws.format === 'samstag'
+                    ? 'bg-petrol text-surface'
+                    : 'bg-ochre text-ink',
+                ]}
+              >
+                {ws.formatBadge}
+              </span>
+              <span class="rounded-sm border border-line bg-paper px-2 py-0.5 font-mono text-[10px] tracking-[0.08em] text-slate uppercase">
+                {ws.trackLabel}
+              </span>
+            </div>
+
+            <p class="mt-4 font-mono text-xs font-medium text-petrol">
+              {ws.dateLabel} · {ws.timeLabel}
+            </p>
+            <h3 class="mt-2 font-display text-lg font-semibold leading-snug text-ink">
+              {ws.title}
+            </h3>
+            <p class="mt-2 font-mono text-[11px] text-slate">
+              {ws.location}
+            </p>
+
+            <div class="mt-auto border-t border-line pt-4 mt-6 flex items-baseline justify-between gap-3">
+              <div class="font-mono text-[11px] text-slate">
+                Ab <span class="font-semibold text-ink">{ws.privatePrice} €</span> Privat ·{' '}
+                <span class="font-semibold text-ink">{ws.businessPrice} €</span> Business
+              </div>
+              <a
+                href={`/workshops#${ws.id}`}
+                class="shrink-0 font-mono text-[11px] font-medium text-petrol underline decoration-petrol/35 underline-offset-4 transition-colors hover:text-petrol-hover"
+              >
+                Details
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

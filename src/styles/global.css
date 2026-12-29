@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  /* Light-Mode Editorial Palette (stefankollmeier.de) */
+  --color-paper: #F8F7F4;
+  --color-surface: #FFFFFF;
+  --color-stone: #EFEDE8;
+  --color-line: #E2DFD7;
+  --color-ink: #141416;
+  --color-slate: #5A5A62;
+  --color-petrol: #1B4D5C;
+  --color-petrol-hover: #143C48;
+  --color-ochre: #C98A2E;
+  --color-ochre-dark: #8F5E15;
+
+  /* Dark-Mode Contrast Tokens (AI Theatre sister section) */
+  --color-stage-bg: #0E0E10;
+  --color-stage-surface: #18181C;
+  --color-stage-text: #F4F4F0;
+  --color-stage-muted: #A0A0A8;
+  --color-spotlight: #E5A93C;
+  --color-spotlight-hover: #F0BA54;
+
+  /* Typography — identical family to ai-theatre.com */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    background-color: #F8F7F4;
+    color: #141416;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F8F7F4;
+    color: #141416;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(27, 77, 92, 0.16);
+    color: #141416;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1B4D5C;
+    outline-offset: 2px;
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+.portrait-placeholder-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 22, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 22, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Seamless radial mask blending the dark background of the AI Theatre logo into #0E0E10 */
+.ai-logo-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 74% 74% at 50% 50%,
+    #000 56%,
+    rgba(0, 0, 0, 0.72) 75%,
+    transparent 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 74% 74% at 50% 50%,
+    #000 56%,
+    rgba(0, 0, 0, 0.72) 75%,
+    transparent 98%
+  );
+}
