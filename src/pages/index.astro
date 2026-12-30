@@ -10,21 +10,24 @@ import AboutSection from '../components/AboutSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { buildHomeSchema } from '../data/schema';
 
-const jsonLd = buildHomeSchema();
+const jsonLd = buildHomeSchema('de');
 ---
 
 <BaseLayout
-  title="Stefan Kollmeier — Systemische Organisationsentwicklung, Applied Improvisation & Science-Kommunikation"
-  description="Stefan Kollmeier begleitet Unternehmen, Führungsteams und Wissenschaftsinstitutionen mit systemischer Organisationsentwicklung, Applied Improvisation, Serious Games und Science- & Technik-Kommunikation."
+  title="Stefan Kollmeier — Führung, Organisationswandel, KI im Unternehmen & Applied Improvisation"
+  description="Stefan Kollmeier ist selbst Führungskraft und begleitet Unternehmen durch Organisationsveränderungen und KI-Transformation — mit systemischer Klarheit, Applied Improvisation und Science-Kommunikation."
   canonicalPath="/"
+  lang="de"
+  dePath="/"
+  enPath="/en/"
   jsonLd={jsonLd}
 >
-  <Hero />
-  <Pillars />
-  <ScienceFocus />
-  <FormatsGrid />
-  <WorkshopsTeaser />
-  <AiTheatreSection />
-  <AboutSection />
-  <ContactSection />
+  <Hero lang="de" />
+  <Pillars lang="de" />
+  <ScienceFocus lang="de" />
+  <FormatsGrid lang="de" />
+  <WorkshopsTeaser lang="de" />
+  <AiTheatreSection lang="de" />
+  <AboutSection lang="de" />
+  <ContactSection lang="de" />
 </BaseLayout>

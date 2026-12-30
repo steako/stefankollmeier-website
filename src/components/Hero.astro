@@ -1,115 +1,76 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
+import { getSiteStrings, type Lang } from '../data/i18n';
 
-const portraitPath = path.resolve(process.cwd(), 'public/images/stefan-kollmeier-portrait.jpg');
-const hasPortrait = fs.existsSync(portraitPath);
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const t = getSiteStrings(lang).hero;
 ---
 
 <section class="border-b border-line bg-paper">
-  <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-24">
-    <!-- Left Column: Positioning & CTAs -->
+  <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 py-16 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:px-10 lg:py-24">
+    <!-- Left Column: Warm Human Positioning & CTAs -->
     <div class="lg:col-span-7">
-      <p class="font-mono text-[11px] font-medium tracking-[0.16em] text-petrol uppercase sm:text-xs">
-        Organisationsentwicklung // Applied Improvisation // Science-Kommunikation
+      <p class="flex items-center gap-3 text-sm font-medium text-petrol">
+        <span class="h-[2px] w-7 shrink-0 rounded-full bg-ochre" aria-hidden="true"></span>
+        <span>{t.kicker}</span>
       </p>
 
-      <h1 class="mt-6 font-display text-[2.25rem] font-bold leading-[1.08] tracking-[-0.025em] text-ink sm:text-5xl sm:leading-[1.06] lg:text-[3.75rem] lg:leading-[1.04]">
-        Komplexität begreifbar machen. Veränderung spielbar.
+      <h1 class="mt-6 font-display text-[2.35rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-5xl sm:leading-[1.1] lg:text-[3.55rem]">
+        {t.headline}
       </h1>
 
-      <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate sm:text-lg sm:leading-[1.65]">
-        Ich begleite Unternehmen, Führungsteams und Wissenschaftsinstitutionen durch Veränderung –
-        mit systemischer Klarheit, angewandtem Improvisationstheater und erlebnisbasierten Formaten
-        für Technik und Forschung.
+      <p class="mt-6 max-w-2xl text-base leading-[1.7] text-slate sm:text-lg sm:leading-[1.7]">
+        {t.lead}
       </p>
 
       <div class="mt-9 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
         <a
           href="#kontakt"
-          class="inline-flex items-center justify-center gap-2 rounded-sm bg-petrol px-6 py-3.5 text-sm font-semibold text-surface transition-colors duration-200 hover:bg-petrol-hover"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-petrol px-7 py-3.5 text-sm font-medium text-surface shadow-[0_1px_2px_rgba(20,20,22,0.08)] transition-colors duration-200 hover:bg-petrol-hover"
         >
-          <span>Kennenlernen &amp; Anfragen</span>
+          <span>{t.ctaPrimary}</span>
           <span aria-hidden="true">→</span>
         </a>
         <a
           href="#leistungen"
-          class="inline-flex items-center justify-center rounded-sm border border-line bg-surface px-6 py-3.5 text-sm font-semibold text-ink transition-colors duration-200 hover:border-petrol hover:text-petrol"
+          class="inline-flex items-center justify-center rounded-full border border-line bg-surface px-7 py-3.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-petrol hover:text-petrol"
         >
-          Leistungen entdecken
+          {t.ctaSecondary}
         </a>
       </div>
 
-      <dl class="mt-12 grid grid-cols-1 gap-4 border-t border-line pt-6 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
-        <div class="flex items-center gap-2 font-mono text-[11px] tracking-[0.06em] text-slate">
-          <dt class="sr-only">Konzern- und OE-Erfahrung</dt>
-          <dd>
-            <span class="font-medium text-ink">15+ Jahre</span> Konzern &amp; OE
-          </dd>
-        </div>
-        <span class="hidden text-line sm:inline" aria-hidden="true">·</span>
-        <div class="flex items-center gap-2 font-mono text-[11px] tracking-[0.06em] text-slate">
-          <dt class="sr-only">Applied-Improvisation-Erfahrung</dt>
-          <dd>
-            <span class="font-medium text-ink">15+ Jahre</span> Applied Improv
-          </dd>
-        </div>
-        <span class="hidden text-line sm:inline" aria-hidden="true">·</span>
-        <div class="flex items-center gap-2 font-mono text-[11px] tracking-[0.06em] text-slate">
-          <dt class="sr-only">Wissenschaftskommunikation-Erfahrung</dt>
-          <dd>
-            <span class="font-medium text-ink">10+ Jahre</span> Wissenschaftskommunikation
-          </dd>
-        </div>
-      </dl>
+      <ul class="mt-12 grid grid-cols-1 gap-x-6 gap-y-3 border-t border-line pt-6 sm:grid-cols-2">
+        {
+          t.facts.map((fact) => (
+            <li class="flex items-start gap-2.5 text-sm text-slate">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ochre" aria-hidden="true"></span>
+              <span>{fact}</span>
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
-    <!-- Right Column: 4:5 Portrait Frame with Clean Editorial Fallback -->
+    <!-- Right Column: Rounded 4:5 Portrait Frame -->
     <div class="lg:col-span-5">
       <figure class="mx-auto max-w-[420px] lg:ml-auto lg:mr-0">
-        <div class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-line bg-stone">
-          {hasPortrait ? (
-            <img
-              src="/images/stefan-kollmeier-portrait.jpg"
-              alt="Portrait von Stefan Kollmeier — Systemischer Organisationsentwickler, Applied Improvisation Practitioner und Science-Kommunikator"
-              width="960"
-              height="1200"
-              class="h-full w-full object-cover object-center"
-              loading="eager"
-              decoding="async"
-            />
-          ) : (
-            <div class="portrait-placeholder-grid flex h-full w-full flex-col justify-between p-7 sm:p-8">
-              <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-slate uppercase">
-                <span>Portrait // 4:5</span>
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-ochre" aria-hidden="true"></span>
-                  Darmstadt · DACH
-                </span>
-              </div>
-
-              <div class="my-auto flex flex-col items-center text-center">
-                <div class="flex h-24 w-24 items-center justify-center rounded-sm border border-petrol/25 bg-surface shadow-[0_1px_2px_rgba(20,20,22,0.04)]">
-                  <span class="font-display text-3xl font-bold tracking-tight text-ink">SK</span>
-                </div>
-                <p class="mt-5 font-display text-lg font-semibold text-ink">
-                  Stefan Kollmeier
-                </p>
-                <p class="mt-1 font-mono text-[11px] tracking-[0.08em] text-slate">
-                  Dipl.-Wirtschaftsingenieur
-                </p>
-              </div>
-
-              <div class="border-t border-line pt-4 font-mono text-[10px] leading-relaxed tracking-[0.08em] text-slate">
-                <span class="uppercase text-petrol">Bild-Platzhalter:</span>{' '}
-                stefan-kollmeier-portrait.jpg
-              </div>
-            </div>
-          )}
+        <div class="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-line bg-stone shadow-[0_12px_36px_rgba(28,27,26,0.08)]">
+          <img
+            src="/images/stefan-kollmeier-portrait.jpg"
+            alt={t.portraitAlt}
+            width="960"
+            height="1200"
+            class="h-full w-full object-cover object-center"
+            loading="eager"
+            decoding="async"
+          />
         </div>
-        <figcaption class="mt-3 flex items-center justify-between font-mono text-[10px] tracking-[0.12em] text-slate uppercase">
-          <span>Stefan Kollmeier</span>
-          <span>{hasPortrait ? 'Foto: Christian Berlin' : 'Darmstadt / Rhein-Main'}</span>
+        <figcaption class="mt-3.5 flex items-center justify-between text-xs text-slate">
+          <span class="font-medium text-ink/85">{t.captionLeft}</span>
+          <span>{t.captionRight}</span>
         </figcaption>
       </figure>
     </div>

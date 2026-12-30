@@ -1,40 +1,55 @@
 ---
+import { getSiteStrings, type Lang } from '../data/i18n';
+
 interface Props {
+  lang?: Lang;
   currentPath?: string;
+  dePath?: string;
+  enPath?: string;
 }
 
-const { currentPath = '/' } = Astro.props;
-const isWorkshops = currentPath === '/workshops' || currentPath === '/workshops/';
+const {
+  lang = 'de',
+  currentPath = '/',
+  dePath = '/',
+  enPath = '/en/',
+} = Astro.props;
+
+const isEn = lang === 'en';
+const base = isEn ? '/en/' : '/';
+const workshopsHref = isEn ? '/en/workshops' : '/workshops';
+const isWorkshops = currentPath === '/workshops' || currentPath === '/workshops/' || currentPath === '/en/workshops' || currentPath === '/en/workshops/';
+const t = getSiteStrings(lang).nav;
 
 const navLinks = [
-  { label: 'Leistungen', href: '/#leistungen', active: false },
-  { label: 'Science & Tech', href: '/#science-tech', active: false },
-  { label: 'Formate', href: '/#formate', active: false },
-  { label: 'Workshops 2027', href: '/workshops', active: isWorkshops },
-  { label: 'Über mich', href: '/#ueber-mich', active: false },
-  { label: 'AI Theatre', href: '/#ai-theatre', active: false },
+  { label: t.services, href: `${base}#leistungen`, active: false },
+  { label: t.science, href: `${base}#science-tech`, active: false },
+  { label: t.offers, href: `${base}#formate`, active: false },
+  { label: t.workshops, href: workshopsHref, active: isWorkshops },
+  { label: t.about, href: `${base}#ueber-mich`, active: false },
+  { label: t.aiTheatre, href: `${base}#ai-theatre`, active: false },
 ];
 ---
 
-<header class="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-md">
+<header class="sticky top-0 z-50 border-b border-line/80 bg-paper/95 backdrop-blur-md">
   <div class="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-6 lg:px-10">
-    <!-- Left: Typographic Wordmark -->
+    <!-- Left: Warm Serif Wordmark -->
     <a
-      href="/"
+      href={base}
       class="group flex shrink-0 flex-col transition-opacity hover:opacity-80"
-      aria-label="Stefan Kollmeier — Startseite"
+      aria-label={`Stefan Kollmeier — ${isEn ? 'Home' : 'Startseite'}`}
     >
-      <span class="font-display text-base font-bold tracking-[0.04em] text-ink uppercase whitespace-nowrap sm:text-[1.0625rem]">
+      <span class="font-display text-lg font-semibold tracking-[-0.01em] text-ink whitespace-nowrap">
         Stefan Kollmeier
       </span>
-      <span class="font-mono text-[10px] tracking-[0.16em] text-slate uppercase whitespace-nowrap">
-        OE · Improv · Science
+      <span class="text-[11px] font-normal text-slate whitespace-nowrap">
+        {t.subtitle}
       </span>
     </a>
 
     <!-- Center: Desktop Navigation -->
     <nav
-      aria-label="Hauptnavigation"
+      aria-label={isEn ? 'Main navigation' : 'Hauptnavigation'}
       class="hidden lg:flex lg:items-center lg:gap-6 xl:gap-7"
     >
       {
@@ -43,10 +58,10 @@ const navLinks = [
             href={link.href}
             aria-current={link.active ? 'page' : undefined}
             class:list={[
-              'text-[13px] font-medium whitespace-nowrap transition-colors duration-200',
+              'text-[13.5px] whitespace-nowrap transition-colors duration-200',
               link.active
-                ? 'text-petrol underline decoration-petrol underline-offset-8 decoration-2'
-                : 'text-slate hover:text-ink',
+                ? 'font-semibold text-petrol underline decoration-petrol/60 underline-offset-8 decoration-2'
+                : 'font-medium text-slate hover:text-ink',
             ]}
           >
             {link.label}
@@ -55,22 +70,55 @@ const navLinks = [
       }
     </nav>
 
-    <!-- Right: Primary CTA + Mobile Toggle -->
+    <!-- Right: Language Switcher + CTA + Mobile Toggle -->
     <div class="flex items-center gap-3">
-      <a
-        href="/#kontakt"
-        class="hidden rounded-sm bg-petrol px-4 py-2.5 text-[13px] font-semibold text-surface transition-colors duration-200 hover:bg-petrol-hover sm:inline-flex sm:items-center sm:whitespace-nowrap"
+      <div
+        class="hidden items-center gap-1 rounded-full border border-line bg-surface px-1 py-1 text-xs sm:inline-flex"
+        role="group"
+        aria-label={isEn ? 'Language switcher' : 'Sprachauswahl'}
       >
-        Gespräch anfragen
+        <a
+          href={dePath}
+          aria-current={!isEn ? 'page' : undefined}
+          class:list={[
+            'rounded-full px-2.5 py-1 transition-colors',
+            !isEn
+              ? 'bg-stone font-semibold text-ink'
+              : 'text-slate hover:text-ink',
+          ]}
+        >
+          DE
+        </a>
+        <a
+          href={enPath}
+          aria-current={isEn ? 'page' : undefined}
+          class:list={[
+            'rounded-full px-2.5 py-1 transition-colors',
+            isEn
+              ? 'bg-stone font-semibold text-ink'
+              : 'text-slate hover:text-ink',
+          ]}
+        >
+          EN
+        </a>
+      </div>
+
+      <a
+        href={`${base}#kontakt`}
+        class="hidden rounded-full bg-petrol px-5 py-2.5 text-[13.5px] font-medium text-surface transition-colors duration-200 hover:bg-petrol-hover sm:inline-flex sm:items-center sm:whitespace-nowrap"
+      >
+        {t.cta}
       </a>
 
       <button
         id="mobile-menu-button"
         type="button"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-line bg-surface text-ink transition-colors hover:border-petrol hover:text-petrol lg:hidden"
+        data-open-label={t.menuOpen}
+        data-close-label={t.menuClose}
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-petrol hover:text-petrol lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        aria-label="Menü öffnen"
+        aria-label={t.menuOpen}
       >
         <svg
           id="mobile-menu-icon-open"
@@ -79,10 +127,10 @@ const navLinks = [
           fill="none"
           stroke="currentColor"
           stroke-width="1.75"
-          stroke-linecap="square"
+          stroke-linecap="round"
           aria-hidden="true"
         >
-          <path d="M4 7h16M4 12h16M4 17h16" />
+          <path d="M5 7h14M5 12h14M5 17h14" />
         </svg>
         <svg
           id="mobile-menu-icon-close"
@@ -91,7 +139,7 @@ const navLinks = [
           fill="none"
           stroke="currentColor"
           stroke-width="1.75"
-          stroke-linecap="square"
+          stroke-linecap="round"
           aria-hidden="true"
         >
           <path d="M6 6l12 12M18 6L6 18" />
@@ -104,7 +152,7 @@ const navLinks = [
   <div
     id="mobile-menu"
     class="hidden border-t border-line bg-paper lg:hidden"
-    aria-label="Mobile Navigation"
+    aria-label={isEn ? 'Mobile navigation' : 'Mobile Navigation'}
   >
     <nav class="mx-auto flex max-w-7xl flex-col px-6 py-5">
       {
@@ -113,19 +161,43 @@ const navLinks = [
             href={link.href}
             aria-current={link.active ? 'page' : undefined}
             class:list={[
-              'mobile-nav-link border-b border-line py-3.5 text-base font-medium transition-colors',
-              link.active ? 'text-petrol font-semibold' : 'text-ink hover:text-petrol',
+              'mobile-nav-link border-b border-line/70 py-3.5 text-base transition-colors',
+              link.active ? 'font-semibold text-petrol' : 'font-medium text-ink hover:text-petrol',
             ]}
           >
             {link.label}
           </a>
         ))
       }
+      <div class="mt-4 flex items-center gap-2 text-sm">
+        <a
+          href={dePath}
+          class:list={[
+            'rounded-full border px-4 py-1.5 transition-colors',
+            !isEn
+              ? 'border-ink bg-ink font-medium text-surface'
+              : 'border-line bg-surface text-slate hover:text-ink',
+          ]}
+        >
+          Deutsch
+        </a>
+        <a
+          href={enPath}
+          class:list={[
+            'rounded-full border px-4 py-1.5 transition-colors',
+            isEn
+              ? 'border-ink bg-ink font-medium text-surface'
+              : 'border-line bg-surface text-slate hover:text-ink',
+          ]}
+        >
+          English
+        </a>
+      </div>
       <a
-        href="/#kontakt"
-        class="mobile-nav-link mt-5 inline-flex w-full items-center justify-center rounded-sm bg-petrol px-5 py-3 text-sm font-semibold text-surface transition-colors hover:bg-petrol-hover"
+        href={`${base}#kontakt`}
+        class="mobile-nav-link mt-5 inline-flex w-full items-center justify-center rounded-full bg-petrol px-5 py-3 text-sm font-medium text-surface transition-colors hover:bg-petrol-hover"
       >
-        Gespräch anfragen
+        {t.cta}
       </a>
     </nav>
   </div>
@@ -141,7 +213,10 @@ const navLinks = [
   function setMenuOpen(open: boolean) {
     if (!button || !menu || !iconOpen || !iconClose) return;
     button.setAttribute('aria-expanded', String(open));
-    button.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    button.setAttribute(
+      'aria-label',
+      open ? (button.dataset.closeLabel ?? 'Menü schließen') : (button.dataset.openLabel ?? 'Menü öffnen'),
+    );
     menu.classList.toggle('hidden', !open);
     iconOpen.classList.toggle('hidden', open);
     iconClose.classList.toggle('hidden', !open);

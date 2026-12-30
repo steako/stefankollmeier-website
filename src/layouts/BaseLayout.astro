@@ -1,20 +1,25 @@
 ---
-import '@fontsource/space-grotesk/500.css';
-import '@fontsource/space-grotesk/600.css';
-import '@fontsource/space-grotesk/700.css';
+import '@fontsource/lora/400.css';
+import '@fontsource/lora/500.css';
+import '@fontsource/lora/600.css';
+import '@fontsource/lora/700.css';
+import '@fontsource/lora/400-italic.css';
+import '@fontsource/lora/500-italic.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { getSiteStrings, type Lang } from '../data/i18n';
 
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  lang?: Lang;
+  dePath?: string;
+  enPath?: string;
   jsonLd?: Record<string, unknown>;
 }
 
@@ -22,17 +27,23 @@ const {
   title,
   description,
   canonicalPath = '/',
+  lang = 'de',
+  dePath,
+  enPath,
   jsonLd,
 } = Astro.props;
 
 const siteBase = Astro.site ?? 'https://stefankollmeier.de';
 const canonicalUrl = new URL(canonicalPath, siteBase).toString();
 const ogImageUrl = new URL('/images/stefan-kollmeier-portrait.jpg', siteBase).toString();
-const isHome = canonicalPath === '/';
+const isHome = canonicalPath === '/' || canonicalPath === '/en/' || canonicalPath === '/en';
+const strings = getSiteStrings(lang);
+const resolvedDePath = dePath ?? (canonicalPath.startsWith('/en/workshops') ? '/workshops' : '/');
+const resolvedEnPath = enPath ?? (canonicalPath.startsWith('/workshops') ? '/en/workshops' : '/en/');
 ---
 
 <!doctype html>
-<html lang="de">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -41,6 +52,13 @@ const isHome = canonicalPath === '/';
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {(dePath || enPath || isHome) && (
+      <>
+        <link rel="alternate" hreflang="de" href={new URL(resolvedDePath, siteBase).toString()} />
+        <link rel="alternate" hreflang="en" href={new URL(resolvedEnPath, siteBase).toString()} />
+        <link rel="alternate" hreflang="x-default" href={new URL(resolvedDePath, siteBase).toString()} />
+      </>
+    )}
     {isHome && (
       <link rel="describedby" href="/llms.txt" type="text/markdown" />
     )}
@@ -48,7 +66,8 @@ const isHome = canonicalPath === '/';
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="de_DE" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'de_DE'} />
+    <meta property="og:locale:alternate" content={lang === 'en' ? 'de_DE' : 'en_US'} />
     <meta property="og:site_name" content="Stefan Kollmeier" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -68,14 +87,19 @@ const isHome = canonicalPath === '/';
   <body class="bg-paper text-ink antialiased selection:bg-petrol/15">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-sm focus:bg-petrol focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-surface"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-petrol focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-surface"
     >
-      Zum Hauptinhalt springen
+      {strings.nav.skipToMain}
     </a>
-    <Navbar currentPath={canonicalPath} />
+    <Navbar
+      lang={lang}
+      currentPath={canonicalPath}
+      dePath={resolvedDePath}
+      enPath={resolvedEnPath}
+    />
     <main id="main-content">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} dePath={resolvedDePath} enPath={resolvedEnPath} />
   </body>
 </html>

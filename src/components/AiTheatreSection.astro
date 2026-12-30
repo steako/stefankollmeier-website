@@ -1,17 +1,12 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
+import { getSiteStrings, type Lang } from '../data/i18n';
 
-const webpPath = path.resolve(process.cwd(), 'public/images/ai-theatre-logo.webp');
-const pngPath = path.resolve(process.cwd(), 'public/images/ai-theatre-logo.png');
-const jpgPath = path.resolve(process.cwd(), 'public/images/ai-theatre-logo.jpg');
-const logoSrc = fs.existsSync(webpPath)
-  ? '/images/ai-theatre-logo.webp'
-  : fs.existsSync(pngPath)
-    ? '/images/ai-theatre-logo.png'
-    : fs.existsSync(jpgPath)
-      ? '/images/ai-theatre-logo.jpg'
-      : null;
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const t = getSiteStrings(lang).aiTheatre;
 ---
 
 <section id="ai-theatre" class="border-b border-white/[0.08] bg-stage-bg py-20 text-stage-text sm:py-28">
@@ -19,105 +14,71 @@ const logoSrc = fs.existsSync(webpPath)
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
       <!-- Left: Copy & CTA -->
       <div class="lg:col-span-7">
-        <p class="font-mono text-xs font-medium tracking-[0.18em] text-spotlight uppercase">
-          04 / AI Theatre — Schwesterprojekt
+        <p class="flex items-center gap-3 text-sm font-medium text-spotlight">
+          <span class="h-[2px] w-7 shrink-0 rounded-full bg-spotlight" aria-hidden="true"></span>
+          <span>{t.kicker}</span>
         </p>
-        <h2 class="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-stage-text sm:text-4xl lg:text-[2.65rem]">
-          Theatrale Turing Tests für die Ära der Künstlichen Intelligenz.
+        <h2 class="mt-4 font-display text-3xl font-semibold leading-tight tracking-[-0.015em] text-stage-text sm:text-4xl lg:text-[2.5rem]">
+          {t.headline}
         </h2>
-        <p class="mt-5 max-w-2xl text-base leading-relaxed text-stage-muted sm:text-lg">
-          Seit 2023 testet das Ensemble <strong class="font-medium text-stage-text">AI Theatre</strong>{' '}
-          mit „theatralen Turing Tests“ die Grenzen von KI in Kollaboration, Kreativität und
-          Facilitation — um Künstliche Intelligenz und konkrete Use Cases in Unternehmen und auf
-          Theaterbühnen offen und differenziert besprechbar zu machen.
+        <p class="mt-5 max-w-2xl text-base leading-[1.7] text-stage-muted sm:text-lg">
+          {t.leadPrefix}
+          <strong class="font-semibold text-stage-text">{t.leadStrong}</strong>
+          {t.leadSuffix}
         </p>
 
-        <dl class="mt-8 grid grid-cols-1 gap-4 border-t border-white/[0.1] pt-6 sm:grid-cols-3">
-          <div>
-            <dt class="font-mono text-[10px] tracking-[0.16em] text-stage-muted uppercase">
-              Aktiv seit
-            </dt>
-            <dd class="mt-1 font-display text-xl font-semibold text-stage-text">2023</dd>
-          </div>
-          <div>
-            <dt class="font-mono text-[10px] tracking-[0.16em] text-stage-muted uppercase">
-              Setup
-            </dt>
-            <dd class="mt-1 font-display text-xl font-semibold text-stage-text">Bühne &amp; Lab</dd>
-          </div>
-          <div>
-            <dt class="font-mono text-[10px] tracking-[0.16em] text-stage-muted uppercase">
-              Sprachen
-            </dt>
-            <dd class="mt-1 font-display text-xl font-semibold text-stage-text">DE &amp; EN</dd>
-          </div>
+        <dl class="mt-9 grid grid-cols-1 gap-5 border-t border-white/[0.12] pt-6 sm:grid-cols-3">
+          {
+            t.stats.map((stat) => (
+              <div>
+                <dt class="text-xs text-stage-muted">{stat.label}</dt>
+                <dd class="mt-1 font-display text-xl font-semibold text-stage-text">{stat.value}</dd>
+              </div>
+            ))
+          }
         </dl>
 
         <div class="mt-9 flex flex-wrap items-center gap-4">
           <a
-            href="https://ai-theatre.com/"
+            href={t.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 rounded-sm bg-spotlight px-6 py-3.5 text-sm font-semibold text-stage-bg transition-colors duration-200 hover:bg-spotlight-hover"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-spotlight px-7 py-3.5 text-sm font-semibold text-stage-bg transition-colors duration-200 hover:bg-spotlight-hover"
           >
-            <span>Zu ai-theatre.com</span>
+            <span>{t.ctaPrimary}</span>
             <span aria-hidden="true">↗</span>
           </a>
           <a
-            href="/workshops#ai-theatre-lab-afterwork-2027-05"
-            class="inline-flex items-center justify-center gap-2 rounded-sm border border-white/20 px-5 py-3.5 text-sm font-medium text-stage-text transition-colors duration-200 hover:border-spotlight hover:text-spotlight"
+            href={t.workshopHref}
+            class="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-medium text-stage-text transition-colors duration-200 hover:border-spotlight hover:text-spotlight"
           >
-            <span>AI Theatre Lab 2027</span>
+            <span>{t.ctaSecondary}</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
 
-      <!-- Right: Logo or Editorial Dark-Mode Frame -->
+      <!-- Right: Seamless AI Theatre Logo -->
       <div class="lg:col-span-5">
-        {logoSrc ? (
-          <div class="relative mx-auto aspect-square w-full max-w-[420px] select-none lg:ml-auto lg:mr-0">
-            <img
-              src={logoSrc}
-              alt="Logo von AI Theatre"
-              width="900"
-              height="900"
-              class="ai-logo-mask h-full w-full object-contain"
-              loading="lazy"
-              decoding="async"
-            />
-            <div
-              class="pointer-events-none absolute inset-0 bg-gradient-to-r from-stage-bg via-transparent to-stage-bg opacity-80"
-              aria-hidden="true"
-            ></div>
-            <div
-              class="pointer-events-none absolute inset-0 bg-gradient-to-b from-stage-bg via-transparent to-stage-bg opacity-80"
-              aria-hidden="true"
-            ></div>
-          </div>
-        ) : (
-          <div class="mx-auto flex aspect-[4/3] max-w-[440px] items-center justify-center rounded-sm border border-white/[0.1] bg-stage-surface p-8 lg:ml-auto lg:mr-0">
-            <div class="flex h-full w-full flex-col justify-between">
-              <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-stage-muted uppercase">
-                <span>Sister Site</span>
-                <span class="text-spotlight">● Live AI</span>
-              </div>
-
-              <div class="my-auto text-center">
-                <p class="font-display text-3xl font-bold tracking-tight text-stage-text sm:text-4xl">
-                  AI Theatre
-                </p>
-                <p class="mt-2 font-mono text-[11px] tracking-[0.14em] text-stage-muted uppercase">
-                  Multi-Speaker AI Stage Agent
-                </p>
-              </div>
-
-              <div class="border-t border-white/[0.08] pt-3 text-center font-mono text-[10px] tracking-[0.1em] text-stage-muted">
-                Logo-Platzhalter: ai-theatre-logo.png
-              </div>
-            </div>
-          </div>
-        )}
+        <div class="relative mx-auto aspect-square w-full max-w-[420px] select-none lg:ml-auto lg:mr-0">
+          <img
+            src="/images/ai-theatre-logo.webp"
+            alt={t.logoAlt}
+            width="900"
+            height="900"
+            class="ai-logo-mask h-full w-full object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-r from-stage-bg via-transparent to-stage-bg opacity-80"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-b from-stage-bg via-transparent to-stage-bg opacity-80"
+            aria-hidden="true"
+          ></div>
+        </div>
       </div>
     </div>
   </div>

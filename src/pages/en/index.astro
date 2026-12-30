@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Pillars from '../../components/Pillars.astro';
+import ScienceFocus from '../../components/ScienceFocus.astro';
+import FormatsGrid from '../../components/FormatsGrid.astro';
+import WorkshopsTeaser from '../../components/WorkshopsTeaser.astro';
+import AiTheatreSection from '../../components/AiTheatreSection.astro';
+import AboutSection from '../../components/AboutSection.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import { buildHomeSchema } from '../../data/schema';
+
+const jsonLd = buildHomeSchema('en');
+---
+
+<BaseLayout
+  title="Stefan Kollmeier — Leadership, Organizational Change, Enterprise AI & Applied Improvisation"
+  description="Stefan Kollmeier is a corporate leader helping organizations navigate real change and enterprise AI adoption — combining systemic clarity, applied improvisation, and science communication."
+  canonicalPath="/en/"
+  lang="en"
+  dePath="/"
+  enPath="/en/"
+  jsonLd={jsonLd}
+>
+  <Hero lang="en" />
+  <Pillars lang="en" />
+  <ScienceFocus lang="en" />
+  <FormatsGrid lang="en" />
+  <WorkshopsTeaser lang="en" />
+  <AiTheatreSection lang="en" />
+  <AboutSection lang="en" />
+  <ContactSection lang="en" />
+</BaseLayout>

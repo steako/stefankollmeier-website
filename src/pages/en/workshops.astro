@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkshopsPage from '../../components/WorkshopsPage.astro';
+import { buildWorkshopsSchema } from '../../data/schema';
+
+const jsonLd = buildWorkshopsSchema('en');
+---
+
+<BaseLayout
+  title="Workshops & Training 2027 in Darmstadt — Stefan Kollmeier"
+  description="Open 2027 workshop program in Darmstadt: Saturday workshops and after-work sessions on Applied Improvisation, facilitation & hosting, and the AI Theatre Lab."
+  canonicalPath="/en/workshops"
+  lang="en"
+  dePath="/workshops"
+  enPath="/en/workshops"
+  jsonLd={jsonLd}
+>
+  <WorkshopsPage lang="en" />
+</BaseLayout>

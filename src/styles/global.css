@@ -1,30 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  /* Light-Mode Editorial Palette (stefankollmeier.de) */
+  /* Warm Editorial Palette (stefankollmeier.de) */
   --color-paper: #F8F7F4;
   --color-surface: #FFFFFF;
   --color-stone: #EFEDE8;
   --color-line: #E2DFD7;
-  --color-ink: #141416;
-  --color-slate: #5A5A62;
+  --color-ink: #1C1B1A;
+  --color-slate: #57544F;
   --color-petrol: #1B4D5C;
   --color-petrol-hover: #143C48;
   --color-ochre: #C98A2E;
   --color-ochre-dark: #8F5E15;
 
-  /* Dark-Mode Contrast Tokens (AI Theatre sister section) */
-  --color-stage-bg: #0E0E10;
-  --color-stage-surface: #18181C;
-  --color-stage-text: #F4F4F0;
-  --color-stage-muted: #A0A0A8;
+  /* Dark Contrast Tokens (AI Theatre sister section) */
+  --color-stage-bg: #111113;
+  --color-stage-surface: #1B1A1D;
+  --color-stage-text: #F5F3EE;
+  --color-stage-muted: #B2AFA8;
   --color-spotlight: #E5A93C;
   --color-spotlight-hover: #F0BA54;
 
-  /* Typography — identical family to ai-theatre.com */
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  /* Human Editorial Typography — Lora (Serif) + Inter (Sans) */
+  --font-display: "Lora", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
@@ -32,7 +31,7 @@
     color-scheme: light;
     scroll-behavior: smooth;
     background-color: #F8F7F4;
-    color: #141416;
+    color: #1C1B1A;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -40,14 +39,14 @@
 
   body {
     background-color: #F8F7F4;
-    color: #141416;
+    color: #1C1B1A;
     min-height: 100vh;
     overflow-x: hidden;
   }
 
   ::selection {
     background-color: rgba(27, 77, 92, 0.16);
-    color: #141416;
+    color: #1C1B1A;
   }
 
   :focus-visible {
@@ -61,14 +60,7 @@
   }
 }
 
-.portrait-placeholder-grid {
-  background-image:
-    linear-gradient(to right, rgba(20, 20, 22, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 20, 22, 0.05) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-/* Seamless radial mask blending the dark background of the AI Theatre logo into #0E0E10 */
+/* Seamless radial mask blending the dark background of the AI Theatre logo into #111113 */
 .ai-logo-mask {
   -webkit-mask-image: radial-gradient(
     ellipse 74% 74% at 50% 50%,

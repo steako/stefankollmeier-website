@@ -1,0 +1,582 @@
+---
+import {
+  getWorkshops,
+  getTrackFilters,
+  getFormatFilters,
+  buildWorkshopMailto,
+  buildWaitlistMailto,
+} from '../data/workshops';
+import type { Lang } from '../data/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+const workshops = getWorkshops(lang);
+const trackFilters = getTrackFilters(lang);
+const formatFilters = getFormatFilters(lang);
+const waitlistMailto = buildWaitlistMailto(lang);
+const homeHref = isEn ? '/en/' : '/';
+
+const focusTracks = isEn
+  ? [
+      {
+        tag: 'Applied Improvisation',
+        title: 'Presence, spontaneity & impact at work',
+        image: '/images/live/applied-improv-live.webp',
+        alt: 'Participants practicing applied improvisation in a bright workshop room',
+        description:
+          'Leadership, status, collaboration, and calm wit in everyday work — practiced on your feet so it sticks far beyond the seminar room.',
+        points: ['Status & confident presence', 'Composure under pushback', 'Trust & team collaboration'],
+      },
+      {
+        tag: 'Event & Stage Facilitation',
+        title: 'Guiding conferences, panels & large groups',
+        image: '/images/live/podium-moller-haus.webp',
+        alt: 'Live panel conversation hosted in front of an engaged audience',
+        description:
+          'From symposia and panel debates to company offsites: dramaturgy, pacing, sharp questioning, and steady presence when plans shift unexpectedly.',
+        points: ['Dramaturgy & pacing', 'Hosting lively panels', 'Handling surprises gracefully'],
+      },
+      {
+        tag: 'AI Theatre Lab',
+        title: 'Working creatively & critically with AI agents',
+        image: '/images/live/corporate-live-experiment.webp',
+        alt: 'Live AI Theatre Lab session with executives and an audience',
+        description:
+          'Human-AI collaboration tested live: explore how AI agents reshape meetings, creativity, and leadership choices — grounded, candid, and hands-on.',
+        points: ['Live sparring with AI agents', 'Spotting automation bias', 'Practical transfer for your team'],
+      },
+    ]
+  : [
+      {
+        tag: 'Applied Improvisation',
+        title: 'Präsenz, Spontaneität & Wirkung im Beruf',
+        image: '/images/live/applied-improv-live.webp',
+        alt: 'Teilnehmende erproben Applied Improvisation im Workshop',
+        description:
+          'Führung, Spontaneität, Status, Zusammenarbeit und Schlagfertigkeit im Berufsalltag — körperlich und szenisch erprobt, sofort im eigenen Arbeitskontext anwendbar.',
+        points: ['Status & souveräner Auftritt', 'Schlagfertig bei Gegenwind', 'Kooperation & Vertrauen im Team'],
+      },
+      {
+        tag: 'Event- & Bühnenmoderation',
+        title: 'Souverän durch Konferenzen & Großgruppen führen',
+        image: '/images/live/podium-moller-haus.webp',
+        alt: 'Moderierte Podiumsdiskussion vor aufmerksamem Publikum',
+        description:
+          'Von der Fachkonferenz über Panels bis zum internen Offsite: Dramaturgie, Timing, präzise Fragetechnik und ruhige Souveränität — auch wenn der Ablaufplan überraschend kippt.',
+        points: ['Dramaturgie & roter Faden', 'Panels & Interviews lebendig führen', 'Störungen elegant integrieren'],
+      },
+      {
+        tag: 'AI Theatre Lab',
+        title: 'Kreativer & kritischer Umgang mit KI-Agenten',
+        image: '/images/live/corporate-live-experiment.webp',
+        alt: 'Live-Session des AI Theatre Lab im Unternehmensraum',
+        description:
+          'Mensch-KI-Zusammenarbeit im Echtzeit-Experiment: Wie verändern KI-Agenten Live-Situationen, Meetings, Kreativität und Führungsentscheidungen — jenseits abstrakter Folien?',
+        points: ['Live-Sparring mit KI-Agenten', 'Automation Bias direkt erleben', 'Praxistransfer fürs eigene Team'],
+      },
+    ];
+---
+
+<!-- Hero -->
+<section class="border-b border-line bg-paper py-16 sm:py-24">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <a
+      href={homeHref}
+      class="inline-flex items-center gap-2 text-sm font-medium text-petrol transition-colors hover:text-petrol-hover"
+    >
+      <span aria-hidden="true">←</span>
+      <span>{isEn ? 'Back to home' : 'Zurück zur Startseite'}</span>
+    </a>
+
+    <div class="mt-8 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-7">
+        <p class="flex items-center gap-3 text-sm font-medium text-petrol">
+          <span class="h-[2px] w-7 shrink-0 rounded-full bg-ochre" aria-hidden="true"></span>
+          <span>
+            {isEn
+              ? 'Open program 2027 · Darmstadt'
+              : 'Offenes Programm 2027 · Darmstadt'}
+          </span>
+        </p>
+        <h1 class="mt-5 font-display text-[2.2rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[3.3rem]">
+          {isEn
+            ? 'A studio for presence, facilitation & AI — live in Darmstadt.'
+            : 'Werkstatt für Präsenz, Moderation & KI – live in Darmstadt.'}
+        </h1>
+        <p class="mt-6 max-w-2xl text-base leading-[1.7] text-slate sm:text-lg">
+          {isEn
+            ? 'Three to four full-day Saturday workshops per half-year plus compact after-work sessions for working professionals — held in small groups in a warm studio setting (including Kultur einer Digitalstadt). Open dates are held in German; private in-house workshops are also available in English.'
+            : '3–4 feste Workshop-Samstage pro Halbjahr sowie kompakte After-Work-Formate für berufliche Zielgruppen. Praxisnah, intensiv und in kleiner Gruppe – im professionellen Rahmen (u. a. im Atelier von Kultur einer Digitalstadt).'}
+        </p>
+
+        <div class="mt-9 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href="#termine-2027"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-petrol px-7 py-3.5 text-sm font-medium text-surface transition-colors duration-200 hover:bg-petrol-hover"
+          >
+            <span>{isEn ? 'See 2027 dates' : 'Termine 2027 ansehen'}</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a
+            href={waitlistMailto}
+            class="inline-flex items-center justify-center rounded-full border border-line bg-surface px-6 py-3.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-petrol hover:text-petrol"
+          >
+            {isEn ? 'Join the waitlist' : 'Auf Warteliste setzen'}
+          </a>
+        </div>
+      </div>
+
+      <figure class="lg:col-span-5">
+        <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-stone shadow-[0_12px_34px_rgba(28,27,26,0.08)]">
+          <img
+            src="/images/live/workshops-darmstadt.webp"
+            alt={
+              isEn
+                ? 'Close-up of a participant writing notes on a facilitation card during a workshop'
+                : 'Nahaufnahme einer Hand, die im Workshop Notizen auf einer Moderationskarte festhält'
+            }
+            width="1200"
+            height="900"
+            class="h-full w-full object-cover object-center"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="mt-3 flex items-center justify-between text-xs text-slate">
+          <span>{isEn ? 'Studio atmosphere · Darmstadt 2027' : 'Werkstatt-Atmosphäre · Darmstadt 2027'}</span>
+          <span>{isEn ? 'Photo: Christian Berlin' : 'Foto: Christian Berlin'}</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <dl class="mt-14 grid grid-cols-1 gap-6 border-t border-line pt-7 sm:grid-cols-3">
+      <div>
+        <dt class="text-xs font-medium text-slate">{isEn ? 'Location' : 'Ort'}</dt>
+        <dd class="mt-1 font-display text-base font-semibold text-ink">
+          {isEn
+            ? 'Darmstadt · incl. Atelier Kultur einer Digitalstadt'
+            : 'Darmstadt · u. a. Atelier Kultur einer Digitalstadt'}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-xs font-medium text-slate">{isEn ? 'Group size' : 'Gruppengröße'}</dt>
+        <dd class="mt-1 font-display text-base font-semibold text-ink">
+          {isEn
+            ? 'Intensive & personal (12–16 people)'
+            : 'Intensiv & persönlich (12–16 Teilnehmende)'}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-xs font-medium text-slate">{isEn ? 'Pricing' : 'Preismodell'}</dt>
+        <dd class="mt-1 font-display text-base font-semibold text-ink">
+          {isEn
+            ? 'Fair dual pricing (Private & Company)'
+            : 'Faires Dual-Pricing (Privat & Unternehmen)'}
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- 3 Program Tracks (Illustrated) -->
+<section class="border-b border-line bg-stone py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="max-w-2xl">
+      <p class="flex items-center gap-3 text-sm font-medium text-petrol">
+        <span class="h-[2px] w-7 shrink-0 rounded-full bg-ochre" aria-hidden="true"></span>
+        <span>{isEn ? 'Program themes' : 'Programmschwerpunkte'}</span>
+      </p>
+      <h2 class="mt-4 font-display text-3xl font-semibold tracking-[-0.015em] text-ink sm:text-4xl">
+        {isEn ? 'Three themes for real-world practice.' : 'Drei Schwerpunkte für die berufliche Praxis.'}
+      </h2>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-3">
+      {
+        focusTracks.map((track) => (
+          <article class="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_2px_16px_rgba(28,27,26,0.04)]">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-paper">
+              <img
+                src={track.image}
+                alt={track.alt}
+                width="1200"
+                height="750"
+                class="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col p-7">
+              <p class="text-xs font-semibold text-ochre-dark">
+                {track.tag}
+              </p>
+              <h3 class="mt-2.5 font-display text-xl font-semibold leading-snug text-ink">
+                {track.title}
+              </h3>
+              <p class="mt-3 text-[15px] leading-[1.65] text-slate">
+                {track.description}
+              </p>
+              <div class="mt-auto pt-5">
+                <ul class="space-y-2 border-t border-line/80 pt-4 text-sm text-ink/85">
+                  {track.points.map((point) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-petrol" aria-hidden="true"></span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Dates & Filterable Program List -->
+<section
+  id="termine-2027"
+  class="border-b border-line bg-paper py-20 sm:py-28"
+  data-ws-lang={lang}
+>
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-3xl">
+        <p class="flex items-center gap-3 text-sm font-medium text-petrol">
+          <span class="h-[2px] w-7 shrink-0 rounded-full bg-ochre" aria-hidden="true"></span>
+          <span>{isEn ? '2027 schedule' : 'Termine 2027'}</span>
+        </p>
+        <h2 class="mt-4 font-display text-3xl font-semibold tracking-[-0.015em] text-ink sm:text-4xl">
+          {isEn ? 'Planned workshop dates in Darmstadt.' : 'Geplante Termine in Darmstadt.'}
+        </h2>
+        <p class="mt-3 text-sm italic leading-relaxed text-slate sm:text-base">
+          {isEn
+            ? 'Note: The four dates and fees below are currently tentative planning dates for the 2027 season and may still be adjusted slightly before final release.'
+            : 'Hinweis: Die vier folgenden Termine und Teilnahmegebühren sind vorläufige Planungstermine für die Saison 2027 und können vor dem finalen Anmeldestart noch angepasst werden.'}
+        </p>
+      </div>
+      <p id="workshops-visible-count" class="shrink-0 text-sm text-slate">
+        {isEn
+          ? `Showing ${workshops.length} of ${workshops.length} dates`
+          : `${workshops.length} von ${workshops.length} Terminen`}
+      </p>
+    </div>
+
+    <!-- Calm Rounded Filter Bar -->
+    <div class="mt-10 flex flex-col gap-5 rounded-2xl border border-line bg-surface p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <p class="text-xs font-medium text-slate">
+          {isEn ? 'Filter by theme' : 'Nach Thema filtern'}
+        </p>
+        <div
+          class="mt-2.5 flex flex-wrap gap-2"
+          role="group"
+          aria-label={isEn ? 'Filter workshops by theme' : 'Workshops nach Thema filtern'}
+        >
+          {
+            trackFilters.map((filter, idx) => (
+              <button
+                type="button"
+                data-track-filter={filter.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'ws-track-btn cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors duration-150',
+                  idx === 0
+                    ? 'border-petrol bg-petrol font-medium text-surface'
+                    : 'border-line bg-paper text-slate hover:border-petrol hover:text-ink',
+                ]}
+              >
+                {filter.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="border-t border-line pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
+        <p class="text-xs font-medium text-slate">
+          {isEn ? 'Filter by format' : 'Nach Format filtern'}
+        </p>
+        <div
+          class="mt-2.5 flex flex-wrap gap-2"
+          role="group"
+          aria-label={isEn ? 'Filter workshops by format' : 'Workshops nach Format filtern'}
+        >
+          {
+            formatFilters.map((filter, idx) => (
+              <button
+                type="button"
+                data-format-filter={filter.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'ws-format-btn cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors duration-150',
+                  idx === 0
+                    ? 'border-ink bg-ink font-medium text-surface'
+                    : 'border-line bg-paper text-slate hover:border-ink hover:text-ink',
+                ]}
+              >
+                {filter.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Editorial Program Rows -->
+    <div id="workshops-list" class="mt-8 space-y-5">
+      {
+        workshops.map((ws) => {
+          const actionHref = ws.bookingUrl ?? buildWorkshopMailto(ws, lang);
+          const isExternalBooking = Boolean(ws.bookingUrl);
+          return (
+            <article
+              id={ws.id}
+              data-ws-track={ws.track}
+              data-ws-format={ws.format}
+              class="workshop-card scroll-mt-24 rounded-2xl border border-line bg-surface p-6 shadow-[0_2px_16px_rgba(28,27,26,0.04)] transition-colors duration-200 hover:border-petrol/35 sm:p-8"
+            >
+              <div class="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center">
+                <!-- Date Column -->
+                <div class="border-b border-line/80 pb-5 lg:col-span-3 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-6">
+                  <p class="font-display text-3xl font-semibold leading-tight text-petrol">
+                    {ws.dayMonth}
+                  </p>
+                  <p class="mt-1 text-sm font-medium text-ink">
+                    {ws.year} · {ws.formatLabel}
+                  </p>
+                  <p class="mt-1 text-sm text-slate">
+                    {ws.weekdayTime}
+                  </p>
+                  {ws.isTentative && (
+                    <p class="mt-3 text-xs italic text-ochre-dark">
+                      {isEn ? 'Tentative date' : 'Vorläufiger Termin'}
+                    </p>
+                  )}
+                </div>
+
+                <!-- Description Column -->
+                <div class="lg:col-span-6">
+                  <p class="text-xs font-semibold text-ochre-dark">
+                    {ws.trackLabel}
+                  </p>
+                  <h3 class="mt-1.5 font-display text-2xl font-semibold leading-snug text-ink">
+                    {ws.title}
+                  </h3>
+                  <p class="mt-3 text-[15px] leading-[1.65] text-slate">
+                    {ws.summary}
+                  </p>
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    {ws.highlights.map((hl) => (
+                      <span class="rounded-full bg-stone px-3 py-1 text-xs text-ink/85">
+                        {hl}
+                      </span>
+                    ))}
+                  </div>
+                  <p class="mt-4 flex flex-col gap-y-1 text-xs text-slate sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
+                    <span>{ws.location}</span>
+                    <span class="hidden sm:inline" aria-hidden="true">·</span>
+                    <span>{ws.maxParticipants}</span>
+                  </p>
+                </div>
+
+                <!-- Calm Pricing & Request Column -->
+                <div class="flex flex-col gap-4 border-t border-line/80 pt-5 lg:col-span-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
+                  <div class="space-y-2.5">
+                    <div class="flex items-baseline justify-between gap-3">
+                      <div>
+                        <p class="text-sm text-ink">{isEn ? 'Private' : 'Privat'}</p>
+                        <p class="text-[11px] text-slate">{isEn ? 'incl. VAT' : 'inkl. MwSt.'}</p>
+                      </div>
+                      <p class="shrink-0 whitespace-nowrap font-display text-xl font-semibold text-ink">
+                        {ws.privatePrice} €
+                      </p>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3 border-t border-line/70 pt-2.5">
+                      <div>
+                        <p class="text-sm text-ink">{isEn ? 'Company' : 'Unternehmen'}</p>
+                        <p class="text-[11px] text-slate">{isEn ? 'excl. VAT' : 'zzgl. MwSt.'}</p>
+                      </div>
+                      <p class="shrink-0 whitespace-nowrap font-display text-xl font-semibold text-petrol">
+                        {ws.businessPrice} €
+                      </p>
+                    </div>
+                  </div>
+
+                  <a
+                    href={actionHref}
+                    target={isExternalBooking ? '_blank' : undefined}
+                    rel={isExternalBooking ? 'noopener noreferrer' : undefined}
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-petrol px-5 py-3 text-sm font-medium text-surface transition-colors duration-200 hover:bg-petrol-hover"
+                  >
+                    <span>
+                      {isExternalBooking
+                        ? isEn ? 'Book now' : 'Jetzt buchen'
+                        : isEn ? 'Request a spot' : 'Platz anfragen'}
+                    </span>
+                    <span aria-hidden="true">{isExternalBooking ? '↗' : '→'}</span>
+                  </a>
+                  <p class="text-center text-[11px] text-slate">
+                    {isExternalBooking
+                      ? isEn ? 'External booking page' : 'Externes Buchungsportal'
+                      : isEn ? 'Opens a pre-filled email' : 'Öffnet vorausgefüllte E-Mail'}
+                  </p>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- Empty Filter State -->
+    <div
+      id="workshops-empty-state"
+      class="mt-8 hidden rounded-2xl border border-line bg-surface p-10 text-center"
+    >
+      <p class="font-display text-xl font-semibold text-ink">
+        {isEn
+          ? 'No workshop matches this filter combination.'
+          : 'Kein Termin entspricht dieser Filterkombination.'}
+      </p>
+      <p class="mt-2 text-sm text-slate">
+        {isEn
+          ? 'Reset the filters or join the waitlist for upcoming 2027 dates.'
+          : 'Setzen Sie die Filter zurück oder lassen Sie sich auf die Warteliste für weitere Termine 2027 setzen.'}
+      </p>
+      <button
+        id="workshops-reset-filters"
+        type="button"
+        class="mt-5 inline-flex cursor-pointer items-center justify-center rounded-full border border-petrol px-6 py-2.5 text-sm font-medium text-petrol transition-colors hover:bg-petrol hover:text-surface"
+      >
+        {isEn ? 'Reset filters' : 'Filter zurücksetzen'}
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- In-house & Waitlist Invitation -->
+<section class="bg-paper py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="rounded-2xl border border-line bg-stone p-8 sm:p-12 lg:flex lg:items-center lg:justify-between lg:gap-12">
+      <div class="max-w-2xl">
+        <p class="text-sm font-medium text-petrol">
+          {isEn ? 'In-house & waitlist' : 'Inhouse & Warteliste'}
+        </p>
+        <h2 class="mt-2.5 font-display text-2xl font-semibold leading-snug text-ink sm:text-3xl">
+          {isEn
+            ? 'All formats can also be booked as private in-house workshops for your team.'
+            : 'Alle Formate sind auch als geschlossener Inhouse-Workshop für Ihr Team buchbar.'}
+        </h2>
+        <p class="mt-3 text-[15.5px] leading-[1.7] text-slate">
+          {isEn
+            ? 'Tailored to your industry, real organizational challenges, and team size — on site in German or English. Want to hear first when new 2027 dates are confirmed? Join the waitlist by email.'
+            : 'Maßgeschneidert auf Ihre Branche, aktuelle Herausforderungen und Gruppengröße — bei Ihnen vor Ort oder im Rhein-Main-Gebiet. Möchten Sie zuerst über bestätigte Termine 2027 informiert werden? Tragen Sie sich unverbindlich per E-Mail auf die Warteliste ein.'}
+        </p>
+      </div>
+
+      <div class="mt-7 flex shrink-0 flex-col gap-3 sm:flex-row lg:mt-0 lg:flex-col">
+        <a
+          href={`${homeHref}#kontakt`}
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-petrol px-7 py-3.5 text-sm font-medium text-surface transition-colors duration-200 hover:bg-petrol-hover"
+        >
+          <span>{isEn ? 'Request an in-house workshop' : 'Inhouse-Anfrage stellen'}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href={waitlistMailto}
+          class="inline-flex items-center justify-center rounded-full border border-line bg-surface px-7 py-3.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-petrol hover:text-petrol"
+        >
+          {isEn ? 'Join waitlist by email' : 'Warteliste per E-Mail'}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.getElementById('termine-2027');
+  const isEn = section?.dataset.wsLang === 'en';
+  const trackBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.ws-track-btn'));
+  const formatBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.ws-format-btn'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.workshop-card'));
+  const countEl = document.getElementById('workshops-visible-count');
+  const emptyState = document.getElementById('workshops-empty-state');
+  const resetBtn = document.getElementById('workshops-reset-filters');
+  const total = cards.length;
+
+  let activeTrack = 'all';
+  let activeFormat = 'all';
+
+  function updateWorkshopFilters() {
+    trackBtns.forEach((btn) => {
+      const isActive = btn.dataset.trackFilter === activeTrack;
+      btn.setAttribute('aria-pressed', String(isActive));
+      btn.classList.toggle('border-petrol', isActive);
+      btn.classList.toggle('bg-petrol', isActive);
+      btn.classList.toggle('text-surface', isActive);
+      btn.classList.toggle('font-medium', isActive);
+      btn.classList.toggle('border-line', !isActive);
+      btn.classList.toggle('bg-paper', !isActive);
+      btn.classList.toggle('text-slate', !isActive);
+      btn.classList.toggle('hover:border-petrol', !isActive);
+      btn.classList.toggle('hover:text-ink', !isActive);
+    });
+
+    formatBtns.forEach((btn) => {
+      const isActive = btn.dataset.formatFilter === activeFormat;
+      btn.setAttribute('aria-pressed', String(isActive));
+      btn.classList.toggle('border-ink', isActive);
+      btn.classList.toggle('bg-ink', isActive);
+      btn.classList.toggle('text-surface', isActive);
+      btn.classList.toggle('font-medium', isActive);
+      btn.classList.toggle('border-line', !isActive);
+      btn.classList.toggle('bg-paper', !isActive);
+      btn.classList.toggle('text-slate', !isActive);
+      btn.classList.toggle('hover:border-ink', !isActive);
+      btn.classList.toggle('hover:text-ink', !isActive);
+    });
+
+    let visible = 0;
+    cards.forEach((card) => {
+      const matchTrack = activeTrack === 'all' || card.dataset.wsTrack === activeTrack;
+      const matchFormat = activeFormat === 'all' || card.dataset.wsFormat === activeFormat;
+      const matches = matchTrack && matchFormat;
+      card.classList.toggle('hidden', !matches);
+      if (matches) visible += 1;
+    });
+
+    if (countEl) {
+      countEl.textContent = isEn
+        ? `Showing ${visible} of ${total} dates`
+        : `${visible} von ${total} Terminen`;
+    }
+    if (emptyState) emptyState.classList.toggle('hidden', visible > 0);
+  }
+
+  trackBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTrack = btn.dataset.trackFilter ?? 'all';
+      updateWorkshopFilters();
+    });
+  });
+
+  formatBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFormat = btn.dataset.formatFilter ?? 'all';
+      updateWorkshopFilters();
+    });
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    activeTrack = 'all';
+    activeFormat = 'all';
+    updateWorkshopFilters();
+  });
+</script>

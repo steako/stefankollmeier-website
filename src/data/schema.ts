@@ -1,4 +1,5 @@
-import { workshops, CONTACT_EMAIL } from './workshops';
+import type { Lang } from './i18n';
+import { getWorkshops, CONTACT_EMAIL } from './workshops';
 
 const SITE_URL = 'https://stefankollmeier.de';
 const PERSON_ID = `${SITE_URL}/#stefan-kollmeier`;
@@ -13,52 +14,75 @@ const sharedAddress = {
   addressCountry: 'DE',
 };
 
-const sharedPerson = {
-  '@type': 'Person',
-  '@id': PERSON_ID,
-  name: 'Stefan Kollmeier',
-  url: `${SITE_URL}/`,
-  email: CONTACT_EMAIL,
-  jobTitle:
-    'Systemischer Organisationsentwickler, Applied Improvisation Practitioner & Science-Kommunikator',
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: 'Technische Universität Darmstadt',
-  },
-  address: sharedAddress,
-  sameAs: [
-    'https://www.linkedin.com/in/stefan-kollmeier/',
-    'https://ai-theatre.com/',
-    'https://rent-a-persona.de/',
-  ],
-  knowsAbout: [
-    'Systemische Organisationsentwicklung',
-    'Führungskräfteentwicklung & Coaching',
-    'Großgruppenmoderation',
-    'Applied Improvisation',
-    'Forumtheater',
-    'Serious Games',
-    'Science-Kommunikation',
-    'Technik-Kommunikation',
-    'AI Immersion',
-    'Human-AI Collaboration',
-    'Rent-A-Persona',
-    'Konferenzmoderation',
-  ],
-  description:
-    'Dipl.-Wirtschaftsingenieur (TU Darmstadt) mit über 15 Jahren Konzern-, Operations-, Controlling- und Strategieerfahrung. Verbindet systemische Organisationsentwicklung, Applied Improvisation und erlebnisbasierte Science- & Technik-Kommunikation.',
-};
+function buildPerson(lang: Lang) {
+  const isEn = lang === 'en';
+  return {
+    '@type': 'Person',
+    '@id': PERSON_ID,
+    name: 'Stefan Kollmeier',
+    url: isEn ? `${SITE_URL}/en/` : `${SITE_URL}/`,
+    image: `${SITE_URL}/images/stefan-kollmeier-portrait.jpg`,
+    email: CONTACT_EMAIL,
+    jobTitle: isEn
+      ? 'Corporate Leader, Systemic Organizational Developer, Applied Improvisation Practitioner & Science Communicator'
+      : 'Führungskraft, Systemischer Organisationsentwickler, Applied Improvisation Practitioner & Science-Kommunikator',
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Technische Universität Darmstadt',
+    },
+    address: sharedAddress,
+    sameAs: [
+      'https://www.linkedin.com/in/stefan-kollmeier/',
+      'https://ai-theatre.com/',
+    ],
+    knowsAbout: isEn
+      ? [
+          'Corporate Leadership',
+          'Organizational Change & Transformation',
+          'Enterprise AI Adoption',
+          'Systemic Organizational Development',
+          'Executive Coaching & Conversation Simulations',
+          'Large-Group Facilitation',
+          'Applied Improvisation',
+          'Forum Theatre',
+          'Serious Games',
+          'Science & Technology Communication',
+          'AI Immersion',
+          'Conference Hosting',
+        ]
+      : [
+          'Führung & Leadership',
+          'Organisationsveränderung & Transformation',
+          'KI im Unternehmen (Enterprise AI Adoption)',
+          'Systemische Organisationsentwicklung',
+          'Führungskräfteentwicklung & Gesprächssimulationen',
+          'Großgruppenmoderation',
+          'Applied Improvisation',
+          'Forumtheater',
+          'Serious Games',
+          'Science- & Technik-Kommunikation',
+          'AI Immersion',
+          'Konferenzmoderation',
+        ],
+    description: isEn
+      ? 'Industrial engineer (TU Darmstadt) and corporate leader with 15+ years of operations, controlling, strategy, and leadership experience. Has accompanied multiple organizational transformations and enterprise AI initiatives, combining systemic clarity with applied improvisation and science communication.'
+      : 'Dipl.-Wirtschaftsingenieur (TU Darmstadt) und Führungskraft mit über 15 Jahren Konzern-, Operations-, Controlling- und Strategieerfahrung. Hat mehrere Organisationsveränderungen und KI-Einführungen praktisch begleitet und verbindet systemische Klarheit mit Applied Improvisation und Science-Kommunikation.',
+  };
+}
 
-export function buildHomeSchema(): Record<string, unknown> {
+export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
+  const isEn = lang === 'en';
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      sharedPerson,
+      buildPerson(lang),
       {
         '@type': 'ProfessionalService',
         '@id': SERVICE_ID,
-        name: 'Stefan Kollmeier — Organisationsentwicklung, Applied Improvisation & Science-Kommunikation',
-        url: `${SITE_URL}/`,
+        name: isEn
+          ? 'Stefan Kollmeier — Leadership, Organizational Change, Enterprise AI & Applied Improvisation'
+          : 'Stefan Kollmeier — Führung, Organisationswandel, KI im Unternehmen & Applied Improvisation',
+        url: isEn ? `${SITE_URL}/en/` : `${SITE_URL}/`,
         email: CONTACT_EMAIL,
         founder: { '@id': PERSON_ID },
         address: sharedAddress,
@@ -67,74 +91,48 @@ export function buildHomeSchema(): Record<string, unknown> {
           { '@type': 'Country', name: 'Österreich' },
           { '@type': 'Country', name: 'Schweiz' },
           { '@type': 'Place', name: 'DACH' },
+          { '@type': 'Place', name: 'Europe' },
         ],
         availableLanguage: ['de', 'en'],
-        description:
-          'Beratung, Begleitung und erlebnisbasierte Formate für Unternehmen, Führungsteams und Wissenschaftsinstitutionen: Systemische Organisationsentwicklung, Applied Improvisation & Serious Games sowie Science- und Technik-Kommunikation.',
-        hasOfferCatalog: {
-          '@type': 'OfferCatalog',
-          name: 'Leistungsfelder',
-          itemListElement: [
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'Systemische Organisationsentwicklung & Führung',
-                description:
-                  'Team- & Führungsteamentwicklung, Coaching, Live-Gesprächssimulationen sowie Konzeption & Moderation von Großgruppenformaten (50–300 Teilnehmende).',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'Applied Improvisation & Serious Games',
-                description:
-                  'Erlebnisbasierte Workshops, Forumtheater für Change & Konflikt, kooperative Spiele, interaktive Krimis, Walking Acts und Rent-A-Persona.',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: 'Science- & Technik-Kommunikation',
-                description:
-                  'Science Stories, AI Immersion („Wir bauen eine KI“), B2B & Corporate Tech, Business-to-Science sowie Konferenz- und Wissenschaftsmoderation.',
-              },
-            },
-          ],
-        },
+        description: isEn
+          ? 'Advisory, facilitation, and experiential formats for organizations, leadership teams, and research institutions: enterprise AI adoption, organizational change, applied improvisation, and science communication.'
+          : 'Beratung, Moderation und erlebnisbasierte Formate für Unternehmen, Führungsteams und Wissenschaftsinstitutionen: Organisationsveränderungen, wirksame KI-Einführung, Applied Improvisation und Science- & Technik-Kommunikation.',
       },
       {
         '@type': 'WebSite',
         '@id': WEBSITE_ID,
         url: `${SITE_URL}/`,
         name: 'Stefan Kollmeier',
-        inLanguage: 'de',
+        inLanguage: ['de', 'en'],
         publisher: { '@id': PERSON_ID },
       },
     ],
   };
 }
 
-export function buildWorkshopsSchema(): Record<string, unknown> {
-  const pageUrl = `${SITE_URL}/workshops`;
+export function buildWorkshopsSchema(lang: Lang = 'de'): Record<string, unknown> {
+  const isEn = lang === 'en';
+  const pageUrl = isEn ? `${SITE_URL}/en/workshops` : `${SITE_URL}/workshops`;
+  const list = getWorkshops(lang);
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      sharedPerson,
+      buildPerson(lang),
       {
         '@type': 'CollectionPage',
         '@id': `${pageUrl}#page`,
         url: pageUrl,
-        name: 'Workshops & Training 2027 in Darmstadt — Stefan Kollmeier',
-        inLanguage: 'de',
-        description:
-          'Offenes Workshop-Programm 2027 in Darmstadt zu Applied Improvisation, Event- & Bühnenmoderation und AI Theatre Lab.',
+        name: isEn
+          ? 'Workshops & Training 2027 in Darmstadt — Stefan Kollmeier'
+          : 'Workshops & Training 2027 in Darmstadt — Stefan Kollmeier',
+        inLanguage: isEn ? 'en' : 'de',
+        description: isEn
+          ? 'Open 2027 workshop program in Darmstadt covering Applied Improvisation, facilitation & stage hosting, and the AI Theatre Lab.'
+          : 'Offenes Workshop-Programm 2027 in Darmstadt zu Applied Improvisation, Event- & Bühnenmoderation und AI Theatre Lab.',
         about: { '@id': PERSON_ID },
       },
-      ...workshops.map((workshop) => ({
+      ...list.map((workshop) => ({
         '@type': ['EducationEvent', 'Event'],
         '@id': `${pageUrl}#${workshop.id}`,
         name: workshop.title,
@@ -159,7 +157,7 @@ export function buildWorkshopsSchema(): Record<string, unknown> {
         offers: [
           {
             '@type': 'Offer',
-            name: 'Privat / Selbstzahler (inkl. MwSt.)',
+            name: isEn ? 'Private / self-funded (incl. VAT)' : 'Privat / Selbstzahler (inkl. MwSt.)',
             price: workshop.privatePrice,
             priceCurrency: 'EUR',
             availability: 'https://schema.org/InStock',
@@ -167,7 +165,7 @@ export function buildWorkshopsSchema(): Record<string, unknown> {
           },
           {
             '@type': 'Offer',
-            name: 'Unternehmen / Business (zzgl. MwSt.)',
+            name: isEn ? 'Company / business (excl. VAT)' : 'Unternehmen / Business (zzgl. MwSt.)',
             price: workshop.businessPrice,
             priceCurrency: 'EUR',
             availability: 'https://schema.org/InStock',
@@ -175,7 +173,7 @@ export function buildWorkshopsSchema(): Record<string, unknown> {
           },
         ],
       })),
-      ...workshops.map((workshop) => ({
+      ...list.map((workshop) => ({
         '@type': 'Course',
         '@id': `${pageUrl}#course-${workshop.id}`,
         name: workshop.title,

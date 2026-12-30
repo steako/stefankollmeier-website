@@ -1,32 +1,39 @@
 ---
 import { CONTACT_EMAIL } from '../data/workshops';
+import { getSiteStrings, type Lang } from '../data/i18n';
 
-const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Unverbindliches Erstgespräch — stefankollmeier.de')}&body=${encodeURIComponent('Hallo Stefan,\n\nich interessiere mich für ein unverbindliches Kennenlernen / ein Format zum Thema:\n\nViele Grüße')}`;
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const t = getSiteStrings(lang).contact;
+const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.mailSubject)}&body=${encodeURIComponent(t.mailBody)}`;
+const aiUrl = lang === 'en' ? 'https://ai-theatre.com/en/' : 'https://ai-theatre.com/';
 ---
 
 <section id="kontakt" class="bg-paper py-20 sm:py-28">
   <div class="mx-auto max-w-7xl px-6 lg:px-10">
-    <div class="rounded-sm border border-line bg-surface p-8 sm:p-12 lg:p-16">
+    <div class="rounded-2xl border border-line bg-surface p-8 shadow-[0_4px_24px_rgba(28,27,26,0.04)] sm:p-12 lg:p-16">
       <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-7">
-          <p class="font-mono text-xs font-medium tracking-[0.18em] text-petrol uppercase">
-            06 / Kontakt
+          <p class="flex items-center gap-3 text-sm font-medium text-petrol">
+            <span class="h-[2px] w-7 shrink-0 rounded-full bg-ochre" aria-hidden="true"></span>
+            <span>{t.kicker}</span>
           </p>
-          <h2 class="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.65rem]">
-            Lassen Sie uns ins Gespräch kommen.
+          <h2 class="mt-4 font-display text-3xl font-semibold leading-tight tracking-[-0.015em] text-ink sm:text-4xl lg:text-[2.5rem]">
+            {t.headline}
           </h2>
-          <p class="mt-4 max-w-xl text-base leading-relaxed text-slate sm:text-lg">
-            Ob konkrete Workshop-Anfrage, komplexe Großgruppe, Science-Story oder ein erstes
-            unverbindliches Kennenlernen: Eine kurze E-Mail genügt, ich melde mich zeitnah
-            persönlich zurück.
+          <p class="mt-4 max-w-xl text-base leading-[1.7] text-slate sm:text-lg">
+            {t.lead}
           </p>
 
           <div class="mt-9 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href={mailtoHref}
-              class="inline-flex items-center justify-center gap-2 rounded-sm bg-petrol px-6 py-3.5 text-sm font-semibold text-surface transition-colors duration-200 hover:bg-petrol-hover"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-petrol px-7 py-3.5 text-sm font-medium text-surface transition-colors duration-200 hover:bg-petrol-hover"
             >
-              <span>E-Mail schreiben</span>
+              <span>{t.emailCta}</span>
               <span aria-hidden="true">→</span>
             </a>
 
@@ -34,25 +41,27 @@ const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Unverb
               id="copy-email-btn"
               type="button"
               data-email={CONTACT_EMAIL}
-              class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm border border-line bg-paper px-5 py-3.5 font-mono text-xs font-medium tracking-[0.06em] text-ink transition-colors duration-200 hover:border-petrol hover:text-petrol"
+              data-copy-label={t.copyLabel(CONTACT_EMAIL)}
+              data-copied-label={t.copiedLabel(CONTACT_EMAIL)}
+              class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-paper px-6 py-3.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-petrol hover:text-petrol"
             >
-              <span id="copy-email-label">{CONTACT_EMAIL} kopieren</span>
+              <span id="copy-email-label">{t.copyLabel(CONTACT_EMAIL)}</span>
             </button>
           </div>
         </div>
 
         <aside class="border-t border-line pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
-          <p class="font-mono text-[11px] font-medium tracking-[0.16em] text-slate uppercase">
-            Direktlinks &amp; Schwesterprojekte
+          <p class="text-xs font-semibold text-slate">
+            {t.directTitle}
           </p>
 
-          <ul class="mt-5 divide-y divide-line border-t border-b border-line">
+          <ul class="mt-4 divide-y divide-line border-t border-b border-line">
             <li class="py-3.5">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 class="flex items-center justify-between gap-4 text-sm font-medium text-ink transition-colors hover:text-petrol"
               >
-                <span class="font-mono">{CONTACT_EMAIL}</span>
+                <span>{CONTACT_EMAIL}</span>
                 <span class="text-slate" aria-hidden="true">→</span>
               </a>
             </li>
@@ -63,36 +72,25 @@ const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Unverb
                 rel="noopener noreferrer"
                 class="flex items-center justify-between gap-4 text-sm font-medium text-ink transition-colors hover:text-petrol"
               >
-                <span>LinkedIn Profil</span>
+                <span>{t.linkedInLabel}</span>
                 <span class="text-slate" aria-hidden="true">↗</span>
               </a>
             </li>
             <li class="py-3.5">
               <a
-                href="https://ai-theatre.com/"
+                href={aiUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="flex items-center justify-between gap-4 text-sm font-medium text-ink transition-colors hover:text-petrol"
               >
-                <span>ai-theatre.com</span>
-                <span class="text-slate" aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li class="py-3.5">
-              <a
-                href="https://rent-a-persona.de/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center justify-between gap-4 text-sm font-medium text-ink transition-colors hover:text-petrol"
-              >
-                <span>rent-a-persona.de</span>
+                <span>{t.aiTheatreLabel}</span>
                 <span class="text-slate" aria-hidden="true">↗</span>
               </a>
             </li>
           </ul>
 
-          <p class="mt-5 font-mono text-[11px] leading-relaxed text-slate">
-            Standort: Darmstadt / Rhein-Main · tätig im gesamten DACH-Raum &amp; auf Englisch in Europa.
+          <p class="mt-5 text-sm leading-relaxed text-slate">
+            {t.locationNote}
           </p>
         </aside>
       </div>
@@ -106,6 +104,8 @@ const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Unverb
 
   btn?.addEventListener('click', async () => {
     const email = btn.dataset.email ?? 'kontakt@stefankollmeier.de';
+    const original = btn.dataset.copyLabel ?? `${email} kopieren`;
+    const copied = btn.dataset.copiedLabel ?? `${email} kopiert`;
     let ok = false;
     try {
       if (navigator.clipboard && window.isSecureContext) {
@@ -133,8 +133,7 @@ const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Unverb
     }
 
     if (label) {
-      const original = `${email} kopieren`;
-      label.textContent = ok ? `✓ ${email} kopiert` : email;
+      label.textContent = ok ? `✓ ${copied}` : email;
       setTimeout(() => {
         label.textContent = original;
       }, 2400);
