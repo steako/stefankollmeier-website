@@ -57,7 +57,7 @@ const resolvedEnPath = enPath ?? (canonicalPath.startsWith('/workshops') ? '/en/
       </>
     )}
     {isHome && (
-      <link rel="describedby" href="/llms.txt" type="text/markdown" />
+      <link rel="describedby" href={new URL('/llms.txt', siteBase).toString()} type="text/markdown" />
     )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 

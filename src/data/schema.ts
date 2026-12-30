@@ -20,12 +20,12 @@ function buildPerson(lang: Lang) {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: 'Stefan Kollmeier',
-    url: isEn ? `${SITE_URL}/en/` : `${SITE_URL}/`,
+    url: `${SITE_URL}/`,
     image: `${SITE_URL}/images/stefan-kollmeier-portrait.jpg`,
     email: CONTACT_EMAIL,
     jobTitle: isEn
       ? 'Corporate Leader, Systemic Organizational Developer, Applied Improvisation Practitioner & Science Communicator'
-      : 'Führungskraft, Systemischer Organisationsentwickler, Applied Improvisation Practitioner & Science-Kommunikator',
+      : 'Führungskraft, systemischer Organisationsentwickler, Applied-Improvisation-Practitioner & Wissenschaftskommunikator',
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: 'Technische Universität Darmstadt',
@@ -33,40 +33,29 @@ function buildPerson(lang: Lang) {
     address: sharedAddress,
     sameAs: [
       'https://www.linkedin.com/in/stefan-kollmeier/',
+      'https://www.youtube.com/@stefankollmeier3722',
       'https://ai-theatre.com/',
     ],
-    knowsAbout: isEn
-      ? [
-          'Corporate Leadership',
-          'Organizational Change & Transformation',
-          'Enterprise AI Adoption',
-          'Systemic Organizational Development',
-          'Executive Coaching & Conversation Simulations',
-          'Large-Group Facilitation',
-          'Applied Improvisation',
-          'Forum Theatre',
-          'Serious Games',
-          'Science & Technology Communication',
-          'AI Immersion',
-          'Conference Hosting',
-        ]
-      : [
-          'Führung & Leadership',
-          'Organisationsveränderung & Transformation',
-          'KI im Unternehmen (Enterprise AI Adoption)',
-          'Systemische Organisationsentwicklung',
-          'Führungskräfteentwicklung & Gesprächssimulationen',
-          'Großgruppenmoderation',
-          'Applied Improvisation',
-          'Forumtheater',
-          'Serious Games',
-          'Science- & Technik-Kommunikation',
-          'AI Immersion',
-          'Konferenzmoderation',
-        ],
+    knowsAbout: [
+      'Corporate Leadership',
+      'Organizational Change & Transformation',
+      'Enterprise AI Adoption',
+      'Systemic Organizational Development',
+      'Executive Coaching & Conversation Simulations',
+      'Large-Group Facilitation',
+      'Applied Improvisation',
+      'Forum Theatre',
+      'Serious Games',
+      'Science & Technology Communication',
+      'AI Immersion',
+      'Conference Hosting',
+      'Organisationsentwicklung',
+      'Angewandte Improvisation',
+      'Wissenschaftskommunikation',
+    ],
     description: isEn
-      ? 'Industrial engineer (TU Darmstadt) and corporate leader with 15+ years of operations, controlling, strategy, and leadership experience. Has accompanied many real-world organizational transformations and blends sound experience with playful lightness across applied improvisation, AI exploration formats, and science communication.'
-      : 'Dipl.-Wirtschaftsingenieur (TU Darmstadt) und Führungskraft mit über 15 Jahren Konzern-, Operations-, Controlling- und Strategieerfahrung. Hat viele reale Organisationsveränderungen begleitet und verbindet fundierte Erfahrung mit spielerischer Leichtigkeit in Applied Improvisation, KI-Erlebnisformaten und Science-Kommunikation.',
+      ? 'Industrial engineer (TU Darmstadt) and corporate leader with 15+ years of operations, controlling, strategy, and leadership experience — blending real-world transformation with applied improvisation, AI formats, and science communication.'
+      : 'Wirtschaftsingenieur (TU Darmstadt) und Führungskraft mit über 15 Jahren Erfahrung in Operations, Controlling, Strategie und Leadership – verbindet Transformationserfahrung mit angewandter Improvisation, KI-Formaten und Wissenschaftskommunikation.',
   };
 }
 
@@ -79,10 +68,8 @@ export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
       {
         '@type': 'ProfessionalService',
         '@id': SERVICE_ID,
-        name: isEn
-          ? 'Stefan Kollmeier — Leadership, Organizational Change, Applied Improvisation & Science Communication'
-          : 'Stefan Kollmeier — Führung, Organisationswandel, Applied Improvisation & Science-Kommunikation',
-        url: isEn ? `${SITE_URL}/en/` : `${SITE_URL}/`,
+        name: 'Stefan Kollmeier — Leadership, Change, Improv & Science',
+        url: `${SITE_URL}/`,
         email: CONTACT_EMAIL,
         founder: { '@id': PERSON_ID },
         address: sharedAddress,
@@ -94,9 +81,61 @@ export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
           { '@type': 'Place', name: 'Europe' },
         ],
         availableLanguage: ['de', 'en'],
+        knowsAbout: [
+          'Organizational Change',
+          'Leadership & Team Development',
+          'Executive Conversation Simulations',
+          'Forum Theatre',
+          'Cooperative Serious Games',
+          'AI Immersion',
+          'Science Stories',
+          'Conference Hosting',
+        ],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: isEn ? 'Services & Formats' : 'Formate & Leistungen',
+          itemListElement: [
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: isEn
+                  ? 'Organizational Change & Transformation'
+                  : 'Organisationsentwicklung & Transformation',
+                description: isEn
+                  ? 'Accompaniment for reorganizations, role clarity, leadership workshops, conversation simulations, and large-group formats (50–300 people).'
+                  : 'Begleitung von Reorganisationen, Rollenklärung, Führungskräfte-Workshops, Gesprächssimulationen sowie Großgruppenformaten (50–300 Personen).',
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: isEn
+                  ? 'Applied Improvisation & Serious Games'
+                  : 'Angewandte Improvisation & Serious Games',
+                description: isEn
+                  ? 'Forum theatre, cooperative serious games (e.g., Space Ship Challenge), interactive mysteries, and conference walking acts.'
+                  : 'Forumtheater, kooperative Serious Games (z. B. Space Ship Challenge), interaktive Mysteries und Konferenz-Walking-Acts.',
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: isEn
+                  ? 'Science & Tech Communication'
+                  : 'Wissenschafts- & Tech-Kommunikation',
+                description: isEn
+                  ? 'AI Immersion, Science Stories, conference and panel moderation, and transfer formats bridging R&D, industry, and public audiences.'
+                  : 'AI Immersion, Science Stories, Konferenz- und Panelmoderation sowie Transferformate zwischen Forschung, Industrie und Öffentlichkeit.',
+              },
+            },
+          ],
+        },
         description: isEn
-          ? 'Advisory, facilitation, and experiential formats for organizations, leadership teams, and research institutions: organizational change, forum theatre, applied improvisation, AI immersion, and science communication.'
-          : 'Beratung, Moderation und erlebnisbasierte Formate für Unternehmen, Führungsteams und Wissenschaftsinstitutionen: Organisationsveränderungen, Forumtheater, Applied Improvisation, AI Immersion und Science- & Technik-Kommunikation.',
+          ? 'Advisory, facilitation, and experiential formats for organizations, leadership teams, research institutions, and live audiences.'
+          : 'Beratung, Moderation und erlebnisorientierte Formate für Organisationen, Führungsteams, Wissenschaft und Kultur.',
       },
       {
         '@type': 'WebSite',
@@ -123,9 +162,7 @@ export function buildWorkshopsSchema(lang: Lang = 'de'): Record<string, unknown>
         '@type': 'CollectionPage',
         '@id': `${pageUrl}#page`,
         url: pageUrl,
-        name: isEn
-          ? 'Workshops & Training 2027 in Darmstadt — Stefan Kollmeier'
-          : 'Workshops & Training 2027 in Darmstadt — Stefan Kollmeier',
+        name: 'Workshops & Training 2027 in Darmstadt — Stefan Kollmeier',
         inLanguage: isEn ? 'en' : 'de',
         description: isEn
           ? 'Open 2027 workshop program in Darmstadt covering Applied Improvisation, facilitation & stage hosting, and the AI Theatre Lab.'
