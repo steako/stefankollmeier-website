@@ -18,7 +18,7 @@ export function getFormatFilters(lang: Lang): { id: 'all' | FormatCategory; labe
   if (lang === 'en') {
     return [
       { id: 'all', label: 'All offers' },
-      { id: 'organisation', label: 'Organization & AI' },
+      { id: 'organisation', label: 'Organization & Leadership' },
       { id: 'improv', label: 'Improv & Serious Games' },
       { id: 'science', label: 'Science & Stage' },
     ];
@@ -26,7 +26,7 @@ export function getFormatFilters(lang: Lang): { id: 'all' | FormatCategory; labe
 
   return [
     { id: 'all', label: 'Alle Angebote' },
-    { id: 'organisation', label: 'Organisation & KI' },
+    { id: 'organisation', label: 'Organisation & Führung' },
     { id: 'improv', label: 'Impro & Serious Games' },
     { id: 'science', label: 'Science & Bühne' },
   ];
@@ -36,22 +36,22 @@ export function getFormats(lang: Lang): FormatItem[] {
   if (lang === 'en') {
     return [
       {
-        id: 'enterprise-ai-change',
-        title: 'Enterprise AI Adoption & Organizational Change',
+        id: 'organizational-change',
+        title: 'Guiding Organizational Change & Transformation',
         category: 'organisation',
-        categoryLabel: 'Organization & AI',
+        categoryLabel: 'Organization & Leadership',
         summary:
-          'Practical guidance for leadership teams adopting AI in product development, decision-making, and daily collaboration — informed by real corporate reorganizations and lived leadership experience.',
-        audience: 'Executives, leadership teams, product & IT',
+          'Hands-on accompaniment through real-world reorganizations around structure, roles, collaboration, and culture — grounded in corporate leadership experience and playful lightness that keeps people engaged.',
+        audience: 'Executives, leadership teams, divisions',
         scale: '6–60 people',
         image: '/images/live/corporate-live-experiment.webp',
-        alt: 'Corporate AI adoption and leadership session with an audience',
+        alt: 'Interactive leadership and change session in a corporate room',
       },
       {
         id: 'leadership-team-development',
         title: 'Leadership & Team Development',
         category: 'organisation',
-        categoryLabel: 'Organization & AI',
+        categoryLabel: 'Organization & Leadership',
         summary:
           'Systemic support for teams and leadership circles around clear roles, decision processes, culture, and constructive conflict — grounded, pragmatic, and built to last.',
         audience: 'Leadership teams, departments, project groups',
@@ -63,7 +63,7 @@ export function getFormats(lang: Lang): FormatItem[] {
         id: 'conversation-simulations',
         title: 'Executive Conversation Simulations',
         category: 'organisation',
-        categoryLabel: 'Organization & AI',
+        categoryLabel: 'Organization & Leadership',
         summary:
           'Realistic live simulations of demanding feedback, change, or negotiation conversations with professional performers — followed by sharp, immediately actionable reflection.',
         audience: 'Leaders, HR, project leads',
@@ -75,7 +75,7 @@ export function getFormats(lang: Lang): FormatItem[] {
         id: 'large-group-offsites',
         title: 'Large-Group Formats & Offsites (50–300 People)',
         category: 'organisation',
-        categoryLabel: 'Organization & AI',
+        categoryLabel: 'Organization & Leadership',
         summary:
           'Dramaturgical design and confident hosting for town halls, transformation kick-offs, annual meetings, and strategy offsites — real participation instead of passive slide decks.',
         audience: 'Divisions, executive boards, enterprises',
@@ -89,11 +89,11 @@ export function getFormats(lang: Lang): FormatItem[] {
         category: 'improv',
         categoryLabel: 'Improv & Serious Games',
         summary:
-          'Real friction points from daily work are staged and paused. The audience steps in, tests alternative behaviors live, and discovers workable options without organizational risk.',
+          'Real friction points from daily work are staged and paused (as on the WISAG EXPO stages in Mainz, Munich, and Berlin). Leaders test new options live without organizational risk.',
         audience: 'Teams, leaders, change initiatives',
         scale: '15–150 people',
-        image: '/images/live/applied-improv-live.webp',
-        alt: 'Performers playing an applied improvisation scene in front of participants',
+        image: '/images/live/wisag-forumtheater.webp',
+        alt: 'Forum theatre workshop for leaders on the WISAG EXPO stage',
       },
       {
         id: 'cooperative-serious-games',
@@ -164,30 +164,30 @@ export function getFormats(lang: Lang): FormatItem[] {
           'Structured, quick-witted, and genuinely curious hosting for symposia, panels, and public discussions — equally comfortable with researchers, executives, and broad audiences.',
         audience: 'Congresses, research networks, culture',
         scale: '50–500+ people',
-        image: '/images/live/konferenz-moderation.webp',
-        alt: 'Stage moderation of a panel discussion at a large conference',
+        image: '/images/live/podium-moller-haus.webp',
+        alt: 'Stage moderation of a panel discussion with researchers and audience',
       },
     ];
   }
 
   return [
     {
-      id: 'enterprise-ai-change',
-      title: 'KI im Unternehmen & Organisationswandel',
+      id: 'organizational-change',
+      title: 'Organisationsveränderungen & Change begleiten',
       category: 'organisation',
-      categoryLabel: 'Organisation & KI',
+      categoryLabel: 'Organisation & Führung',
       summary:
-        'Praxisnahe Begleitung für Führungsteams, die KI in Produktentwicklung, Entscheidungsprozessen und Alltag wirksam verankern — gespeist aus eigener Führungsverantwortung und mehreren realen Organisationsveränderungen.',
-      audience: 'Geschäftsführung, Führungsteams, Produkt & IT',
+        'Praxisnahe Begleitung realer Veränderungen rund um Struktur, Rollen, Zusammenarbeit und Kultur — gespeist aus eigener Führungsverantwortung und verbunden mit spielerischer Leichtigkeit, die Menschen mitnimmt.',
+      audience: 'Geschäftsführung, Führungsteams, Bereiche',
       scale: '6–60 Pers.',
       image: '/images/live/corporate-live-experiment.webp',
-      alt: 'Interaktive KI-Session und Live-Experiment im Unternehmensraum',
+      alt: 'Interaktive Führungs- und Change-Session im Unternehmensraum',
     },
     {
       id: 'fuehrungs-teamentwicklung',
       title: 'Führungs- & Teamentwicklung',
       category: 'organisation',
-      categoryLabel: 'Organisation & KI',
+      categoryLabel: 'Organisation & Führung',
       summary:
         'Systemische Begleitung von Teams und Führungskreisen zu Rollenklarheit, Entscheidungsprozessen, Zusammenarbeit, Kultur und konstruktiver Konfliktkultur — fundiert, pragmatisch und wirksam.',
       audience: 'Führungsteams, Fachbereiche, Projektgruppen',
@@ -199,7 +199,7 @@ export function getFormats(lang: Lang): FormatItem[] {
       id: 'gespraechssimulationen',
       title: 'Gesprächssimulationen für Führungskräfte',
       category: 'organisation',
-      categoryLabel: 'Organisation & KI',
+      categoryLabel: 'Organisation & Führung',
       summary:
         'Realistische Live-Simulationen schwieriger Mitarbeiter-, Kritik-, Verhandlungs- oder Change-Gespräche mit professionellen Darsteller:innen — inklusive präzisem, sofort umsetzbarem Feedback.',
       audience: 'Führungskräfte, HR, Projektleitungen',
@@ -211,7 +211,7 @@ export function getFormats(lang: Lang): FormatItem[] {
       id: 'grossgruppenformate-offsites',
       title: 'Großgruppenformate & Offsites (50–300 Personen)',
       category: 'organisation',
-      categoryLabel: 'Organisation & KI',
+      categoryLabel: 'Organisation & Führung',
       summary:
         'Dramaturgische Konzeption und sichere Moderation von Bereichstagen, Transformations-Kick-offs, Jahresauftakten und Strategie-Offsites — mit echter Beteiligung statt Frontalbeschallung.',
       audience: 'Gesamtbereiche, Geschäftsführung, Konzerne',
@@ -225,11 +225,11 @@ export function getFormats(lang: Lang): FormatItem[] {
       category: 'improv',
       categoryLabel: 'Impro & Serious Games',
       summary:
-        'Typische Reibungspunkte aus dem Arbeitsalltag werden szenisch sichtbar gemacht. Das Publikum stoppt das Geschehen, bringt eigene Strategien ein und erprobt Handlungsalternativen live und risikofrei.',
+        'Typische Reibungspunkte aus dem Arbeitsalltag werden szenisch sichtbar (u. a. bei der WISAG EXPO in Mainz, München und Berlin). Führungskräfte und Teams erproben neue Strategien live und risikofrei.',
       audience: 'Teams, Führungskräfte, Change-Initiativen',
       scale: '15–150 Pers.',
-      image: '/images/live/applied-improv-live.webp',
-      alt: 'Applied Improvisation und Forumtheater live vor Publikum im Seminarraum',
+      image: '/images/live/wisag-forumtheater.webp',
+      alt: 'Forumtheater-Workshop für Führungskräfte auf der Bühne der WISAG EXPO',
     },
     {
       id: 'kooperative-spiele',
@@ -300,8 +300,8 @@ export function getFormats(lang: Lang): FormatItem[] {
         'Strukturierte, schlagfertige und fachlich neugierige Moderation von Symposien, Panels und Podiumsdiskussionen — auf Augenhöhe mit Forschenden, Vorständen und einem vielschichtigen Publikum.',
       audience: 'Kongresse, Forschungsverbünde, Politik & Kultur',
       scale: '50–500+ Pers.',
-      image: '/images/live/konferenz-moderation.webp',
-      alt: 'Podiums- und Konferenzmoderation auf einer großen Bühne',
+      image: '/images/live/podium-moller-haus.webp',
+      alt: 'Podiums- und Wissenschaftsmoderation im Dialog mit dem Publikum',
     },
   ];
 }

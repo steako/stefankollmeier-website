@@ -6,6 +6,7 @@ import ScienceFocus from '../components/ScienceFocus.astro';
 import FormatsGrid from '../components/FormatsGrid.astro';
 import WorkshopsTeaser from '../components/WorkshopsTeaser.astro';
 import AiTheatreSection from '../components/AiTheatreSection.astro';
+import HighlightsSection from '../components/HighlightsSection.astro';
 import AboutSection from '../components/AboutSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { buildHomeSchema } from '../data/schema';
@@ -14,8 +15,8 @@ const jsonLd = buildHomeSchema('de');
 ---
 
 <BaseLayout
-  title="Stefan Kollmeier — Führung, Organisationswandel, KI im Unternehmen & Applied Improvisation"
-  description="Stefan Kollmeier ist selbst Führungskraft und begleitet Unternehmen durch Organisationsveränderungen und KI-Transformation — mit systemischer Klarheit, Applied Improvisation und Science-Kommunikation."
+  title="Stefan Kollmeier — Führung, Organisationswandel, Applied Improvisation & Science-Kommunikation"
+  description="Stefan Kollmeier verbindet fundierte Führungs- und Veränderungserfahrung mit spielerischer Leichtigkeit — für Organisationsentwicklung, Forumtheater, Applied Improvisation und Science-Kommunikation."
   canonicalPath="/"
   lang="de"
   dePath="/"
@@ -28,6 +29,7 @@ const jsonLd = buildHomeSchema('de');
   <FormatsGrid lang="de" />
   <WorkshopsTeaser lang="de" />
   <AiTheatreSection lang="de" />
+  <HighlightsSection lang="de" />
   <AboutSection lang="de" />
   <ContactSection lang="de" />
 </BaseLayout>

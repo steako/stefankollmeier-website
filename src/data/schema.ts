@@ -65,8 +65,8 @@ function buildPerson(lang: Lang) {
           'Konferenzmoderation',
         ],
     description: isEn
-      ? 'Industrial engineer (TU Darmstadt) and corporate leader with 15+ years of operations, controlling, strategy, and leadership experience. Has accompanied multiple organizational transformations and enterprise AI initiatives, combining systemic clarity with applied improvisation and science communication.'
-      : 'Dipl.-Wirtschaftsingenieur (TU Darmstadt) und Führungskraft mit über 15 Jahren Konzern-, Operations-, Controlling- und Strategieerfahrung. Hat mehrere Organisationsveränderungen und KI-Einführungen praktisch begleitet und verbindet systemische Klarheit mit Applied Improvisation und Science-Kommunikation.',
+      ? 'Industrial engineer (TU Darmstadt) and corporate leader with 15+ years of operations, controlling, strategy, and leadership experience. Has accompanied many real-world organizational transformations and blends sound experience with playful lightness across applied improvisation, AI exploration formats, and science communication.'
+      : 'Dipl.-Wirtschaftsingenieur (TU Darmstadt) und Führungskraft mit über 15 Jahren Konzern-, Operations-, Controlling- und Strategieerfahrung. Hat viele reale Organisationsveränderungen begleitet und verbindet fundierte Erfahrung mit spielerischer Leichtigkeit in Applied Improvisation, KI-Erlebnisformaten und Science-Kommunikation.',
   };
 }
 
@@ -80,8 +80,8 @@ export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
         '@type': 'ProfessionalService',
         '@id': SERVICE_ID,
         name: isEn
-          ? 'Stefan Kollmeier — Leadership, Organizational Change, Enterprise AI & Applied Improvisation'
-          : 'Stefan Kollmeier — Führung, Organisationswandel, KI im Unternehmen & Applied Improvisation',
+          ? 'Stefan Kollmeier — Leadership, Organizational Change, Applied Improvisation & Science Communication'
+          : 'Stefan Kollmeier — Führung, Organisationswandel, Applied Improvisation & Science-Kommunikation',
         url: isEn ? `${SITE_URL}/en/` : `${SITE_URL}/`,
         email: CONTACT_EMAIL,
         founder: { '@id': PERSON_ID },
@@ -95,8 +95,8 @@ export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
         ],
         availableLanguage: ['de', 'en'],
         description: isEn
-          ? 'Advisory, facilitation, and experiential formats for organizations, leadership teams, and research institutions: enterprise AI adoption, organizational change, applied improvisation, and science communication.'
-          : 'Beratung, Moderation und erlebnisbasierte Formate für Unternehmen, Führungsteams und Wissenschaftsinstitutionen: Organisationsveränderungen, wirksame KI-Einführung, Applied Improvisation und Science- & Technik-Kommunikation.',
+          ? 'Advisory, facilitation, and experiential formats for organizations, leadership teams, and research institutions: organizational change, forum theatre, applied improvisation, AI immersion, and science communication.'
+          : 'Beratung, Moderation und erlebnisbasierte Formate für Unternehmen, Führungsteams und Wissenschaftsinstitutionen: Organisationsveränderungen, Forumtheater, Applied Improvisation, AI Immersion und Science- & Technik-Kommunikation.',
       },
       {
         '@type': 'WebSite',

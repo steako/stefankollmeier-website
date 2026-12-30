@@ -34,7 +34,7 @@ export interface SiteStrings {
       title: string;
       image: string;
       alt: string;
-      points: { lead?: string; text: string }[];
+      points: { lead: string; text: string }[];
       note: string;
     }[];
   };
@@ -81,6 +81,22 @@ export interface SiteStrings {
     workshopHref: string;
     logoAlt: string;
   };
+  highlights: {
+    kicker: string;
+    headline: string;
+    lead: string;
+    items: {
+      tag: string;
+      title: string;
+      subtitle: string;
+      description: string;
+      image: string;
+      alt: string;
+      imageFit?: 'cover' | 'contain';
+      linkLabel?: string;
+      linkHref?: string;
+    }[];
+  };
   about: {
     kicker: string;
     headline: string;
@@ -125,7 +141,7 @@ export function getSiteStrings(lang: Lang): SiteStrings {
   if (lang === 'en') {
     return {
       nav: {
-        subtitle: 'Leadership · AI Change · Improv · Science',
+        subtitle: 'Leadership · Change · Improv · Science',
         services: 'Services',
         science: 'Science & Tech',
         offers: 'Offers',
@@ -138,14 +154,14 @@ export function getSiteStrings(lang: Lang): SiteStrings {
         skipToMain: 'Skip to main content',
       },
       hero: {
-        kicker: 'Organizational change, enterprise AI & applied improvisation',
+        kicker: 'Organizational change, applied improvisation & science communication',
         headline: 'Making complexity tangible. Turning change into practice.',
-        lead: 'As a leader myself, I have guided several real organizational transformations and help companies adopt AI effectively. I combine grounded corporate experience with systemic clarity, applied improvisation, and engaging formats for science and technology.',
+        lead: 'I pair grounded corporate leadership and transformation experience with playful lightness — inspiring people to think freshly, collaborate openly, and put change into motion. Equally at home with executive boards, teams, research institutions, and live audiences.',
         ctaPrimary: 'Start a conversation',
         ctaSecondary: 'Explore services',
         facts: [
-          'Corporate leader & transformation practitioner',
-          'Hands-on enterprise AI adoption',
+          'Corporate leader & hands-on change practitioner',
+          'Grounded experience meets playful lightness',
           '15+ years of applied improvisation',
           '10+ years of science communication',
         ],
@@ -156,64 +172,68 @@ export function getSiteStrings(lang: Lang): SiteStrings {
       },
       pillars: {
         kicker: 'Three strengths, one connected approach',
-        headline: 'Between leadership, live experience, and science.',
-        lead: 'Whether inside an executive team, across an AI transformation, or on a research conference stage: complex topics become workable when analytical rigor meets human experience.',
+        headline: 'Deep experience meets playful lightness.',
+        lead: 'Whether inside a leadership team, a real-world transformation, or a research conference: people feel inspired when serious expertise and lively, human formats come together.',
         items: [
           {
-            eyebrow: 'Leadership, Change & AI',
-            title: 'Guiding real transformations & enterprise AI',
+            eyebrow: 'Organization & Leadership',
+            title: 'Clarity in leadership, roles, and real change',
             image: '/images/live/corporate-live-experiment.webp',
-            alt: 'Interactive AI and leadership session in a corporate room',
+            alt: 'Interactive leadership and workshop session in a corporate room',
             points: [
               {
-                lead: 'Real leadership perspective:',
-                text: 'A leader myself, comfortable speaking eye-to-eye with executives, HR, IT, R&D, and frontline teams.',
+                lead: 'Lived leadership:',
+                text: 'A corporate leader myself, connecting eye-to-eye with executives, HR, specialist teams, and frontlines.',
               },
               {
-                lead: 'Organizational change & AI adoption:',
-                text: 'Proven accompaniment of reorganizations and the practical integration of AI into product development, decisions, and daily collaboration.',
+                lead: 'Organizational change:',
+                text: 'Practical accompaniment of multiple real-world reorganizations around structure, roles, culture, and decisions.',
               },
               {
-                text: 'Team & leadership development, coaching with live conversation simulations, and large-group offsites (50–300 people).',
+                lead: 'Coaching & large groups:',
+                text: 'Leadership workshops with live conversation simulations plus offsites and town halls for 50–300 participants.',
               },
             ],
             note: 'Grounded in corporate reality — approachable, clear, and effective.',
           },
           {
             eyebrow: 'Applied Improvisation & Serious Games',
-            title: 'Building capability through shared experience',
+            title: 'Inspiring teams through shared experience',
             image: '/images/live/applied-improv-live.webp',
-            alt: 'Applied improvisation and forum theatre scene in a workshop',
+            alt: 'Applied improvisation scene in front of workshop participants',
             points: [
               {
-                text: 'Experiential workshops on leadership, agility, change, complexity, and cross-functional collaboration.',
+                lead: 'Experiential workshops:',
+                text: 'Interactive sessions on leadership, agility, change, complexity, and cross-functional collaboration.',
               },
               {
-                text: 'Forum theatre for navigating real change resistance and workplace conflicts in a safe space.',
+                lead: 'Forum theatre:',
+                text: 'Making real friction in change and conflict visible on stage so leaders can test new responses safely.',
               },
               {
-                text: 'Cooperative serious games (e.g. Space Ship Challenge), interactive mystery events, and subtle conference walking acts.',
+                lead: 'Serious games & events:',
+                text: 'Cooperative games (e.g., Space Ship Challenge), interactive mystery events, and subtle conference walking acts.',
               },
             ],
-            note: 'Playful in form, sharp and practical in impact.',
+            note: 'Playful in form, sharp and inspiring in impact.',
           },
           {
             eyebrow: 'Science & Tech Communication',
-            title: 'Making research and technology tangible',
-            image: '/images/live/konferenz-moderation.webp',
-            alt: 'Panel and conference hosting on stage',
+            title: 'Making research and AI tangible',
+            image: '/images/live/ai-immersion.webp',
+            alt: 'AI Immersion — participants forming a human neural network',
             points: [
               {
                 lead: 'Science Stories:',
-                text: 'Translating complex research and R&D roadmaps into engaging live performances (including work with Merck).',
+                text: 'Turning complex research and technology roadmaps into memorable live performances (including work with Merck).',
               },
               {
-                lead: 'AI Immersion (“Let’s build an AI”):',
-                text: 'Participants become a neural network themselves and intuitively feel how language and diffusion models work — and why they hallucinate.',
+                lead: 'AI Immersion:',
+                text: 'Participants become a neural network themselves to feel how language and diffusion models work — and why they hallucinate.',
               },
               {
-                lead: 'B2B, Business-to-Science & Culture:',
-                text: 'Complex content framing, interviews with researchers, conference hosting, and science theatre.',
+                lead: 'B2B, science & culture:',
+                text: 'Framing complex content, researcher interviews, conference hosting, and interactive science theatre.',
               },
             ],
             note: 'For R&D teams, tech leaders, universities, and festivals.',
@@ -235,7 +255,7 @@ export function getSiteStrings(lang: Lang): SiteStrings {
             examples: [
               'AI Immersion for leadership teams',
               'Product & technology storytelling',
-              'Change accompaniment for tech rollouts',
+              'Accessible workshops on AI literacy',
             ],
           },
           {
@@ -269,7 +289,7 @@ export function getSiteStrings(lang: Lang): SiteStrings {
       formats: {
         kicker: 'Selected offers & formats',
         headline: 'Tailored formats for teams, stages, and organizations.',
-        lead: 'Every format is adapted to your real context, culture, and group size — grounded in lived leadership and transformation practice.',
+        lead: 'Every format blends sound organizational experience with playful lightness — adapted to your culture, context, and group size.',
         countSuffix: (visible, total) => `Showing ${visible} of ${total} formats`,
         audienceLabel: 'For:',
         filterAria: 'Filter offers by category',
@@ -301,12 +321,48 @@ export function getSiteStrings(lang: Lang): SiteStrings {
         workshopHref: '/en/workshops#ai-theatre-lab-afterwork-2027-05',
         logoAlt: 'AI Theatre logo',
       },
+      highlights: {
+        kicker: 'Selected flagship projects',
+        headline: 'Where substance and stagecraft meet.',
+        lead: 'Three projects that show how grounded organizational work, live theatre, and bold curiosity create lasting resonance.',
+        items: [
+          {
+            tag: 'International press · ESSEC',
+            title: 'AI Theatre in the Financial Times',
+            subtitle: 'Executive BrAIn Seminar · December 2026',
+            description:
+              'Our interactive live experiment on human-AI collaboration at ESSEC Business School was featured in the Financial Times — illustrating how theatre makes AI questions tangible for leaders.',
+            image: '/images/live/financial-times-feature.webp',
+            alt: 'Excerpt from the Financial Times article featuring AI Theatre',
+            linkLabel: 'Visit ai-theatre.com',
+            linkHref: 'https://ai-theatre.com/en/',
+          },
+          {
+            tag: 'Corporate · Leadership',
+            title: 'WISAG EXPO Forum Theatre',
+            subtitle: 'Mainz, Munich & Berlin',
+            description:
+              'Interactive forum theatre workshops for leaders on the WISAG EXPO stages in three cities — turning real leadership dilemmas into vivid, inspiring moments for reflection.',
+            image: '/images/live/wisag-forumtheater.webp',
+            alt: 'Forum theatre workshop on stage at the WISAG EXPO',
+          },
+          {
+            tag: 'Artistic project',
+            title: 'Life on Pause',
+            subtitle: 'Theatre & Improvisation',
+            description:
+              'An artistic flagship project blending improvisational theatre, human connection, and stillness — bringing playful lightness and genuine emotional depth to the stage.',
+            image: '/images/live/wissenschaftstheater-buehne.webp',
+            alt: 'Ensemble performing under stage lights',
+          },
+        ],
+      },
       about: {
         kicker: 'About Stefan',
-        headline: 'A leader who connects analysis, people, and change.',
+        headline: 'Sound experience. Playful lightness. Inspiring change.',
         backgroundTitle: 'Background & qualifications',
         backgroundText:
-          'I am not only advising from the sidelines: I hold leadership responsibility myself, have accompanied several organizational transformations up close, and work practically on making AI effective inside enterprises. That makes my work easy to connect with — for executives, teams, researchers, and creative partners alike.',
+          'I am a leader myself and have accompanied many real-world organizational changes — around structure, roles, collaboration, and culture. Combined with 15+ years in applied improvisation and hands-on AI exploration formats, I build bridges across levels: analytical enough for the boardroom, playful enough to genuinely inspire people.',
         qualifications: [
           'Dipl.-Wirtschaftsingenieur (Industrial Engineering, TU Darmstadt)',
           'Certified Systemic Organizational Developer',
@@ -315,15 +371,15 @@ export function getSiteStrings(lang: Lang): SiteStrings {
         ],
         experienceTitle: 'Experience & network',
         experienceText:
-          'More than 15 years of corporate experience in operations, controlling, strategy, and leadership anchor every workshop in reality. For larger simulations, forum theatre, or international productions, I draw on a trusted global network of theatre artists, facilitators, and musicians.',
+          'More than 15 years of corporate experience in operations, controlling, strategy, and leadership keep every format grounded in reality. For larger simulations, forum theatre, or international productions, I draw on a trusted global network of theatre artists, facilitators, and musicians.',
         milestones: [
           {
             value: '15+ years',
             label: 'Corporate leadership, operations, controlling & strategy',
           },
           {
-            value: 'Multiple',
-            label: 'Organizational changes & enterprise AI rollouts led and supported',
+            value: 'Multiple changes',
+            label: 'Real-world organizational transformations accompanied',
           },
           {
             value: '2 festivals & 3 conferences',
@@ -342,7 +398,7 @@ export function getSiteStrings(lang: Lang): SiteStrings {
       contact: {
         kicker: 'Contact',
         headline: 'Let’s have a conversation.',
-        lead: 'Whether you are planning an organizational change, an enterprise AI initiative, a leadership offsite, a science story, or just want to explore ideas — send a brief email and I will get back to you personally.',
+        lead: 'Whether you are planning an organizational change, a leadership offsite, a forum theatre workshop, a science story, or an AI experience session — send a brief email and I will get back to you personally.',
         emailCta: 'Write an email',
         copyLabel: (email) => `Copy ${email}`,
         copiedLabel: (email) => `Copied ${email}`,
@@ -357,7 +413,7 @@ export function getSiteStrings(lang: Lang): SiteStrings {
       },
       footer: {
         tagline:
-          'Leadership, enterprise AI, systemic organizational change, applied improvisation & science communication — Darmstadt & Europe.',
+          'Leadership, organizational change, applied improvisation & science communication — Darmstadt & Europe.',
         projectsTitle: 'Links & Profiles',
         legalTitle: 'Pages & Legal',
         workshopsLink: 'Workshops 2027',
@@ -372,7 +428,7 @@ export function getSiteStrings(lang: Lang): SiteStrings {
 
   return {
     nav: {
-      subtitle: 'Führung · KI-Wandel · Improv · Science',
+      subtitle: 'Führung · Wandel · Improv · Science',
       services: 'Leistungen',
       science: 'Science & Tech',
       offers: 'Angebote',
@@ -385,14 +441,14 @@ export function getSiteStrings(lang: Lang): SiteStrings {
       skipToMain: 'Zum Hauptinhalt springen',
     },
     hero: {
-      kicker: 'Organisationswandel, KI im Unternehmen & Applied Improvisation',
+      kicker: 'Organisationswandel, Applied Improvisation & Science-Kommunikation',
       headline: 'Komplexität begreifbar machen. Veränderung spielbar.',
-      lead: 'Ich bin selbst Führungskraft, habe mehrere Organisationsveränderungen begleitet und arbeite praktisch daran, KI im Unternehmen wirksam einzusetzen. Auf dieser Basis verbinde ich systemische Klarheit mit angewandtem Improvisationstheater und erlebnisbasierten Formaten für Technik und Forschung.',
+      lead: 'Ich verbinde fundierte Führungs- und Konzernerfahrung mit spielerischer Leichtigkeit – und inspiriere Menschen dazu, gemeinsam neue Wege zu denken und Veränderung wirklich anzugehen. Auf Augenhöhe mit Geschäftsführung, Teams, Wissenschaft und Kultur.',
       ctaPrimary: 'Kennenlernen & Anfragen',
       ctaSecondary: 'Leistungen entdecken',
       facts: [
         'Selbst Führungskraft & anschlussfähig auf allen Ebenen',
-        'Praxiserfahrung mit KI & Organisationswandel',
+        'Fundierte Erfahrung trifft spielerische Leichtigkeit',
         '15+ Jahre Applied Improvisation',
         '10+ Jahre Wissenschaftskommunikation',
       ],
@@ -403,64 +459,68 @@ export function getSiteStrings(lang: Lang): SiteStrings {
     },
     pillars: {
       kicker: 'Drei Feldstärken, ein verbundener Ansatz',
-      headline: 'Zwischen Führungspraxis, Live-Erfahrung und Wissenschaft.',
-      lead: 'Ob im Führungskreis, in der KI-Transformation oder auf einer Forschungskonferenz: Komplexe Themen werden tragfähig, wenn analytische Schärfe und menschliche Erfahrung zusammenspielen.',
+      headline: 'Fundierte Erfahrung trifft spielerische Leichtigkeit.',
+      lead: 'Ob im Führungskreis, in der Organisationsentwicklung oder auf einer Forschungskonferenz: Menschen lassen sich inspirieren, wenn fachliche Tiefe und lebendige Erfahrung zusammenspielen.',
       items: [
         {
-          eyebrow: 'Führung, Wandel & KI',
-          title: 'Organisationsveränderungen & KI wirksam begleiten',
+          eyebrow: 'Organisation & Führung',
+          title: 'Klarheit in Führung, Rollen & echtem Wandel',
           image: '/images/live/corporate-live-experiment.webp',
-          alt: 'Interaktive KI- und Führungssession in einem Unternehmensraum',
+          alt: 'Interaktive Führungs- und Workshopsession im Unternehmensraum',
           points: [
             {
-              lead: 'Anschlussfähig aus eigener Praxis:',
-              text: 'Als Führungskraft spreche ich auf Augenhöhe mit Geschäftsführung, Fachbereichen, HR, IT/F&E und Teams.',
+              lead: 'Eigene Führungspraxis:',
+              text: 'Als Führungskraft im Konzern bin ich auf Augenhöhe mit Geschäftsführung, HR, Fachbereichen und Teams anschlussfähig.',
             },
             {
-              lead: 'KI & Organisationswandel:',
-              text: 'Erfahrung aus mehreren realen Organisationsveränderungen sowie der wirksamen Einführung von KI in Produktentwicklung, Entscheidungen und Zusammenarbeit.',
+              lead: 'Organisationsveränderungen:',
+              text: 'Praxiserfahrung aus vielen realen Veränderungen rund um Struktur, Rollen, Zusammenarbeit, Kultur und Entscheidungen.',
             },
             {
-              text: 'Team- & Führungsteamentwicklung, Coaching inkl. Live-Gesprächssimulationen sowie Großgruppen & Offsites (50–300 Personen).',
+              lead: 'Coaching & Großgruppen:',
+              text: 'Führungskräftetraining mit Live-Gesprächssimulationen sowie Offsites und Kick-offs für 50–300 Teilnehmende.',
             },
           ],
           note: 'Geerdet in Konzernrealität — klar, menschlich und wirksam.',
         },
         {
           eyebrow: 'Applied Improvisation & Serious Games',
-          title: 'Kompetenzen im gemeinsamen Tun erfahrbar machen',
+          title: 'Mit spielerischer Leichtigkeit inspirieren',
           image: '/images/live/applied-improv-live.webp',
           alt: 'Applied Improvisation und Forumtheater live im Workshop',
           points: [
             {
-              text: 'Erlebnisbasierte Workshops zu Führung, Agilität, Change, Komplexität und Zusammenarbeit.',
+              lead: 'Erlebnisbasierte Workshops:',
+              text: 'Lebendige Formate zu Führung, Agilität, Change, Komplexität und vertrauensvoller Zusammenarbeit.',
             },
             {
-              text: 'Forumtheater für Change Management und konstruktiven Umgang mit Konflikten im sicheren Raum.',
+              lead: 'Forumtheater:',
+              text: 'Typische Konflikte und Veränderungshürden werden szenisch sichtbar, damit Teams neue Strategien sicher erproben.',
             },
             {
+              lead: 'Serious Games & Events:',
               text: 'Kooperative Spiele (z. B. Space Ship Challenge), interaktive Krimis und fein dosierte Walking Acts.',
             },
           ],
-          note: 'Lebendig in der Form, präzise und nachhaltig in der Wirkung.',
+          note: 'Spielerisch in der Form, präzise und inspirierend in der Wirkung.',
         },
         {
           eyebrow: 'Science- & Technik-Kommunikation',
-          title: 'Forschung, KI & Technologie greifbar machen',
-          image: '/images/live/konferenz-moderation.webp',
-          alt: 'Podiums- und Konferenzmoderation auf der Bühne',
+          title: 'Forschung & KI unmittelbar greifbar machen',
+          image: '/images/live/ai-immersion.webp',
+          alt: 'AI Immersion — Menschen bilden gemeinsam ein neuronales Netz',
           points: [
             {
               lead: 'Science Stories:',
-              text: 'Komplexe Forschung und Technologie erlebbar machen (z. B. interaktive Performances mit Merck).',
+              text: 'Komplexe Forschung und Technologie als erlebnisreiche Live-Performance aufbereitet (u. a. mit Merck).',
             },
             {
-              lead: 'AI Immersion („Wir bauen eine KI“):',
-              text: 'Teilnehmende werden selbst zum neuronalen Netz und erleben intuitiv, wie Sprach- und Diffusionsmodelle funktionieren — und warum sie halluzinieren.',
+              lead: 'AI Immersion:',
+              text: 'Teilnehmende werden selbst zum neuronalen Netz und erleben intuitiv, wie Sprach- und Diffusionsmodelle funktionieren.',
             },
             {
-              lead: 'B2B, Business-to-Science & Kultur:',
-              text: 'Aufbereitung komplexer Inhalte, Interviews mit Forschenden, Konferenz- & Podiumsmoderation sowie Wissenschaftstheater.',
+              lead: 'B2B, Wissenschaft & Kultur:',
+              text: 'Übersetzung komplexer Themen, Interviews mit Forschenden, Konferenzmoderation und interaktives Wissenschaftstheater.',
             },
           ],
           note: 'Für F&E, Tech-Verantwortliche, Hochschulen und Festivals.',
@@ -482,7 +542,7 @@ export function getSiteStrings(lang: Lang): SiteStrings {
           examples: [
             'AI Immersion für Führungsteams',
             'Produkt- & Technologie-Storytelling',
-            'Change-Begleitung bei Tech-Rollouts',
+            'Niedrigschwellige AI-Literacy-Formate',
           ],
         },
         {
@@ -516,7 +576,7 @@ export function getSiteStrings(lang: Lang): SiteStrings {
     formats: {
       kicker: 'Ausgewählte Angebote & Formate',
       headline: 'Maßgeschneiderte Formate für Teams, Bühnen & Großgruppen.',
-      lead: 'Jedes Format wird auf Ihre konkrete Situation, Kultur und Gruppengröße zugeschnitten — fundiert in eigener Führungs- und Veränderungspraxis.',
+      lead: 'Jedes Format verbindet fundierte Erfahrung mit spielerischer Leichtigkeit — zugeschnitten auf Ihre Situation, Kultur und Gruppengröße.',
       countSuffix: (visible, total) => `${visible} von ${total} Angeboten`,
       audienceLabel: 'Für:',
       filterAria: 'Angebote nach Kategorie filtern',
@@ -536,7 +596,7 @@ export function getSiteStrings(lang: Lang): SiteStrings {
       leadPrefix: 'Seit 2023 testet das Ensemble ',
       leadStrong: 'AI Theatre',
       leadSuffix:
-        ' mit „theatralen Turing Tests“ die Grenzen von KI in Kollaboration, Kreativität, Führung und Facilitation — um Künstliche Intelligenz und konkrete Use Cases in Unternehmen und auf Theaterbühnen offen und differenziert besprechbar zu machen.',
+        ' mit „theatralen Turing Tests“ die Grenzen von KI in Kollaboration, Kreativität, Führung und Facilitation — um Künstliche Intelligenz in Unternehmen und auf Theaterbühnen offen, kritisch und spielerisch besprechbar zu machen.',
       stats: [
         { label: 'Aktiv seit', value: '2023' },
         { label: 'Setup', value: 'Bühne & Lab' },
@@ -548,12 +608,48 @@ export function getSiteStrings(lang: Lang): SiteStrings {
       workshopHref: '/workshops#ai-theatre-lab-afterwork-2027-05',
       logoAlt: 'Logo von AI Theatre',
     },
+    highlights: {
+      kicker: 'Ausgewählte Leuchtturmprojekte',
+      headline: 'Wo Substanz und Bühne zusammenkommen.',
+      lead: 'Drei Projekte, die zeigen, wie fundierte Arbeit, Live-Theater und spielerische Leichtigkeit echte Resonanz erzeugen.',
+      items: [
+        {
+          tag: 'Internationale Presse · ESSEC',
+          title: 'AI Theatre in der Financial Times',
+          subtitle: 'Executive BrAIn Seminar · Dezember 2026',
+          description:
+            'Unser interaktives Live-Experiment zur Mensch-KI-Kollaboration an der ESSEC Business School wurde in der Financial Times gefeatured — als Beispiel dafür, wie Theater KI-Fragen für Führungskräfte greifbar macht.',
+          image: '/images/live/financial-times-feature.webp',
+          alt: 'Ausschnitt aus dem Financial-Times-Artikel über AI Theatre',
+          linkLabel: 'Zu ai-theatre.com',
+          linkHref: 'https://ai-theatre.com/',
+        },
+        {
+          tag: 'Corporate · Führung',
+          title: 'WISAG EXPO Forumtheater',
+          subtitle: 'Mainz, München & Berlin',
+          description:
+            'Interaktive Forumtheater-Workshops für Führungskräfte auf der großen Bühne der WISAG EXPO in Mainz, München und Berlin — reale Führungssituationen lebendig und inspirierend erlebbar gemacht.',
+          image: '/images/live/wisag-forumtheater.webp',
+          alt: 'Forumtheater-Workshop auf der Bühne der WISAG EXPO',
+        },
+        {
+          tag: 'Künstlerisches Projekt',
+          title: 'Life on Pause',
+          subtitle: 'Theater & Improvisation',
+          description:
+            'Ein künstlerisches Leuchtturmprojekt zwischen Improvisationstheater, Begegnung und Innehalten — mit spielerischer Leichtigkeit und echter Bühnentiefe.',
+          image: '/images/live/wissenschaftstheater-buehne.webp',
+          alt: 'Ensemble im Scheinwerferlicht auf der Theaterbühne',
+        },
+      ],
+    },
     about: {
       kicker: 'Über mich & Profil',
-      headline: 'Anschlussfähig zwischen Analyse, Führung und Veränderung.',
+      headline: 'Fundierte Erfahrung. Spielerische Leichtigkeit. Echte Inspiration.',
       backgroundTitle: 'Hintergrund & Qualifikationen',
       backgroundText:
-        'Ich schaue nicht nur von außen auf Organisationen: Ich trage selbst Führungsverantwortung, habe mehrere Organisationsveränderungen unmittelbar begleitet und arbeite praktisch daran, KI in Unternehmen wirksam zu verankern. Deshalb finden meine Formate auf Augenhöhe Zugang — bei Geschäftsführung, Fachbereichen, Forschenden und Teams.',
+        'Ich bin selbst Führungskraft und habe viele „normale“ reale Organisationsveränderungen unmittelbar begleitet — von Struktur- und Rollenfragen bis zu Kultur und Zusammenarbeit. Verbunden mit über 15 Jahren Applied Improvisation und erlebnisbasierten KI-Formaten entstehen Begegnungen, die analytisch tragen und Menschen mit spielerischer Leichtigkeit inspirieren.',
       qualifications: [
         'Dipl.-Wirtschaftsingenieur (TU Darmstadt)',
         'Zertifizierter Systemischer Organisationsentwickler',
@@ -569,8 +665,8 @@ export function getSiteStrings(lang: Lang): SiteStrings {
           label: 'Konzern-, Führungs-, Operations-, Controlling- & Strategieerfahrung',
         },
         {
-          value: 'Mehrfach',
-          label: 'Organisationsveränderungen & KI-Einführungen praktisch begleitet',
+          value: 'Viele Veränderungen',
+          label: 'Reale Organisationsveränderungen praktisch begleitet',
         },
         {
           value: '2 Festivals & 3 Konferenzen',
@@ -589,7 +685,7 @@ export function getSiteStrings(lang: Lang): SiteStrings {
     contact: {
       kicker: 'Kontakt',
       headline: 'Lassen Sie uns ins Gespräch kommen.',
-      lead: 'Ob konkrete Organisationsveränderung, KI-Vorhaben im Unternehmen, Führungskräfte-Offsite, Science-Story oder ein erstes unverbindliches Kennenlernen: Eine kurze E-Mail genügt, ich melde mich zeitnah persönlich zurück.',
+      lead: 'Ob konkrete Organisationsveränderung, Führungskräfte-Offsite, Forumtheater, Science-Story oder ein inspirierendes KI-Format: Eine kurze E-Mail genügt, ich melde mich zeitnah persönlich zurück.',
       emailCta: 'E-Mail schreiben',
       copyLabel: (email) => `${email} kopieren`,
       copiedLabel: (email) => `${email} kopiert`,
@@ -604,7 +700,7 @@ export function getSiteStrings(lang: Lang): SiteStrings {
     },
     footer: {
       tagline:
-        'Führung, KI im Unternehmen, systemische Organisationsentwicklung, Applied Improvisation & Science-Kommunikation — Darmstadt & Europa.',
+        'Führung, Organisationsentwicklung, Applied Improvisation & Science-Kommunikation — Darmstadt & Europa.',
       projectsTitle: 'Links & Profile',
       legalTitle: 'Seiten & Rechtliches',
       workshopsLink: 'Workshops 2027',

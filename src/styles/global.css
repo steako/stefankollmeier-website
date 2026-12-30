@@ -21,8 +21,8 @@
   --color-spotlight: #E5A93C;
   --color-spotlight-hover: #F0BA54;
 
-  /* Human Editorial Typography — Lora (Serif) + Inter (Sans) */
-  --font-display: "Lora", Georgia, Cambria, "Times New Roman", serif;
+  /* Editorial Typography — Space Grotesk (Headlines & Wordmark) + Inter (Body & UI) */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }
 
