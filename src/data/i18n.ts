@@ -385,7 +385,7 @@ export function getSiteStrings(lang: Lang): SiteStrings {
         headline: 'Sound experience. Playful lightness. Inspiring change.',
         backgroundTitle: 'Background & qualifications',
         backgroundText:
-          'I am a leader myself and have accompanied many real-world organizational changes — around structure, roles, collaboration, and culture. Combined with 15+ years in applied improvisation and hands-on AI exploration formats, I build bridges across levels: analytical enough for the boardroom, playful enough to genuinely inspire people.',
+          'I bring the dual perspective of a corporate leader and systemic organizational developer, having accompanied numerous real transformation processes from the inside — from structure and role questions to culture and collaboration. Alongside genuine curiosity for science and technology, I draw on over 15 years of experience in applied improvisation and experiential AI formats. The result: encounters that are analytically grounded and inspire people with playful lightness.',
         qualifications: [
           'Dipl.-Wirtschaftsingenieur (Industrial Engineering, TU Darmstadt)',
           'Certified Systemic Organizational Developer',
@@ -687,7 +687,7 @@ export function getSiteStrings(lang: Lang): SiteStrings {
       headline: 'Fundierte Erfahrung. Spielerische Leichtigkeit. Echte Inspiration.',
       backgroundTitle: 'Hintergrund & Qualifikationen',
       backgroundText:
-        'Ich bin selbst Führungskraft und habe viele „normale“ reale Organisationsveränderungen unmittelbar begleitet — von Struktur- und Rollenfragen bis zu Kultur und Zusammenarbeit. Verbunden mit über 15 Jahren Applied Improvisation und erlebnisbasierten KI-Formaten entstehen Begegnungen, die analytisch tragen und Menschen mit spielerischer Leichtigkeit inspirieren.',
+        'Ich bringe die Doppelperspektive als Führungskraft und systemischer Organisationsentwickler mit und habe zahlreiche reale Transformationsprozesse von innen heraus begleitet – von Struktur- und Rollenfragen bis zu Kultur und Zusammenarbeit. Hinzu kommen echte Neugier auf Wissenschaft und Technologie sowie über 15 Jahre Erfahrung in Applied Improvisation und erlebnisbasierten KI-Formaten. Das Ergebnis: Begegnungen, die analytisch fundiert sind und Menschen mit spielerischer Leichtigkeit inspirieren.',
       qualifications: [
         'Dipl.-Wirtschaftsingenieur (TU Darmstadt)',
         'Zertifizierter Systemischer Organisationsentwickler',
