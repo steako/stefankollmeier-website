@@ -141,7 +141,7 @@ export function getFormats(lang: Lang): FormatItem[] {
         audience: 'Companies, leadership teams, universities',
         scale: '12–80 people',
         image: '/images/live/ai-immersion.webp',
-        alt: 'Participants forming a human neural network from input to output',
+        alt: 'AI Theatre live scene in front of an AI screen — exploring how AI works through play',
       },
       {
         id: 'science-stories',
@@ -277,7 +277,7 @@ export function getFormats(lang: Lang): FormatItem[] {
       audience: 'Unternehmen, Führungsteams, Hochschulen',
       scale: '12–80 Pers.',
       image: '/images/live/ai-immersion.webp',
-      alt: 'AI Immersion — Menschen bilden gemeinsam ein neuronales Netz',
+      alt: 'AI Theatre Live-Szene vor dem KI-Screen — Funktionsweisen von KI spielerisch erleben',
     },
     {
       id: 'science-stories',

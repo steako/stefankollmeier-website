@@ -255,15 +255,15 @@ export function getSiteStrings(lang: Lang): SiteStrings {
         contexts: [
           {
             tag: 'B2B & Corporate Tech',
-            image: '/images/live/ai-immersion.webp',
-            alt: 'AI Immersion — people forming a neural network from input to output',
-            title: 'Making technology understandable internally and for clients',
+            image: '/images/live/applied-improv-live.webp',
+            alt: 'AI Theatre live corporate session in front of screens with an audience',
+            title: 'Making complex technology understandable internally and for clients',
             description:
-              'We turn AI, data platforms, automation, and complex product strategies into shared experiences that business units, executives, and customers can genuinely discuss and apply.',
+              'Whether engineering, biotech, pharma, industrial deep tech, or AI: we translate complex technical systems, product strategies, and innovations into shared experiences that business units, executives, and customers can genuinely understand and discuss.',
             examples: [
-              'AI Immersion for leadership teams',
-              'Product & technology storytelling',
-              'Accessible workshops on AI literacy',
+              'Making complex technology & innovation tangible',
+              'Tech storytelling (e.g., biotech, engineering, AI)',
+              'Interactive formats for clients, sales & specialist teams',
             ],
           },
           {
@@ -557,15 +557,15 @@ export function getSiteStrings(lang: Lang): SiteStrings {
       contexts: [
         {
           tag: 'B2B & Corporate Tech',
-          image: '/images/live/ai-immersion.webp',
-          alt: 'AI Immersion — Menschen bilden ein neuronales Netz von Input zu Output',
+          image: '/images/live/applied-improv-live.webp',
+          alt: 'AI Theatre Live-Session im Unternehmensraum vor den Screens mit Publikum',
           title: 'Technologien intern & bei Kunden greifbar machen',
           description:
-            'Künstliche Intelligenz, Datenplattformen, Automatisierung und komplexe Produktstrategien übersetzen wir in Formate, die Fachbereiche, Management und Kunden unmittelbar verstehen und diskutieren können.',
+            'Ob Ingenieurwesen, Biotech, Pharma, industrielle Hochtechnologie oder KI: Komplexe technische Zusammenhänge, Produktstrategien und Innovationen übersetzen wir in erlebbare Formate, die Fachbereiche, Management und Kunden wirklich verstehen und diskutieren können.',
           examples: [
-            'AI Immersion für Führungsteams',
-            'Produkt- & Technologie-Storytelling',
-            'Niedrigschwellige AI-Literacy-Formate',
+            'Komplexe Technik & Innovation greifbar machen',
+            'Technologie-Storytelling (z. B. Biotech, Engineering, KI)',
+            'Interaktive Formate für Kunden, Vertrieb & Fachbereiche',
           ],
         },
         {
