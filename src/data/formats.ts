@@ -164,8 +164,8 @@ export function getFormats(lang: Lang): FormatItem[] {
           'Structured, quick-witted, and genuinely curious hosting for symposia, panels, and public discussions — equally comfortable with researchers, executives, and broad audiences.',
         audience: 'Congresses, research networks, culture',
         scale: '50–500+ people',
-        image: '/images/live/podium-moller-haus.webp',
-        alt: 'Stage moderation of a panel discussion with researchers and audience',
+        image: '/images/live/science-moderation-iwasaki.webp',
+        alt: 'Stefan Kollmeier hosting the international ME/CFS science symposium featuring Prof. Akiko Iwasaki',
       },
     ];
   }
@@ -300,8 +300,8 @@ export function getFormats(lang: Lang): FormatItem[] {
         'Strukturierte, schlagfertige und fachlich neugierige Moderation von Symposien, Panels und Podiumsdiskussionen — auf Augenhöhe mit Forschenden, Vorständen und einem vielschichtigen Publikum.',
       audience: 'Kongresse, Forschungsverbünde, Politik & Kultur',
       scale: '50–500+ Pers.',
-      image: '/images/live/podium-moller-haus.webp',
-      alt: 'Podiums- und Wissenschaftsmoderation im Dialog mit dem Publikum',
+      image: '/images/live/science-moderation-iwasaki.webp',
+      alt: 'Stefan Kollmeier moderiert das internationale ME/CFS-Wissenschaftssymposium mit Prof. Akiko Iwasaki',
     },
   ];
 }

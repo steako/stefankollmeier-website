@@ -220,8 +220,8 @@ export function getSiteStrings(lang: Lang): SiteStrings {
           {
             eyebrow: 'Science & Tech Communication',
             title: 'Making research and AI tangible',
-            image: '/images/live/ai-immersion.webp',
-            alt: 'AI Immersion — participants forming a human neural network',
+            image: '/images/live/science-moderation-iwasaki.webp',
+            alt: 'Stefan Kollmeier hosting the international ME/CFS science symposium featuring Prof. Akiko Iwasaki',
             points: [
               {
                 lead: 'Science Stories:',
@@ -260,8 +260,8 @@ export function getSiteStrings(lang: Lang): SiteStrings {
           },
           {
             tag: 'Business-to-Science',
-            image: '/images/live/podium-moller-haus.webp',
-            alt: 'Live panel discussion between researchers and audience',
+            image: '/images/live/science-mecfs-symposium.webp',
+            alt: 'Stefan Kollmeier presenting the ME/CFS Symposium 2025 – Research',
             title: 'Building bridges between research, industry, and practice',
             description:
               'Academia and industry rarely speak the same language. I design transfer formats, conduct sharp yet warm interviews with researchers, and host symposia at eye level.',
@@ -507,8 +507,8 @@ export function getSiteStrings(lang: Lang): SiteStrings {
         {
           eyebrow: 'Science- & Technik-Kommunikation',
           title: 'Forschung & KI unmittelbar greifbar machen',
-          image: '/images/live/ai-immersion.webp',
-          alt: 'AI Immersion — Menschen bilden gemeinsam ein neuronales Netz',
+          image: '/images/live/science-moderation-iwasaki.webp',
+          alt: 'Stefan Kollmeier moderiert das internationale ME/CFS-Wissenschaftssymposium mit Prof. Akiko Iwasaki',
           points: [
             {
               lead: 'Science Stories:',
@@ -547,8 +547,8 @@ export function getSiteStrings(lang: Lang): SiteStrings {
         },
         {
           tag: 'Business-to-Science',
-          image: '/images/live/podium-moller-haus.webp',
-          alt: 'Podiumsdiskussion zwischen Forschenden und Publikum im Dialog',
+          image: '/images/live/science-mecfs-symposium.webp',
+          alt: 'Stefan Kollmeier moderiert das ME/CFS Symposium 2025 – Research',
           title: 'Brücken bauen zwischen Forschung, Industrie & Anwendung',
           description:
             'Forschungsergebnisse und industrielle Fragestellungen sprechen oft unterschiedliche Sprachen. Ich entwickle Transfer-Formate, führe präzise Interviews mit Forschenden und moderiere Symposien auf Augenhöhe.',
