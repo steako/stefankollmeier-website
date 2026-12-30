@@ -96,6 +96,14 @@ export interface SiteStrings {
       linkLabel?: string;
       linkHref?: string;
     }[];
+    featured: {
+      tag: string;
+      title: string;
+      subtitle: string;
+      description: string;
+      points: string[];
+      photos: { src: string; alt: string; caption: string }[];
+    };
   };
   about: {
     kicker: string;
@@ -199,8 +207,8 @@ export function getSiteStrings(lang: Lang): SiteStrings {
           {
             eyebrow: 'Applied Improvisation & Serious Games',
             title: 'Inspiring teams through shared experience',
-            image: '/images/live/applied-improv-live.webp',
-            alt: 'Applied improvisation scene in front of workshop participants',
+            image: '/images/live/wisag-forumtheater.webp',
+            alt: 'Forum theatre workshop on stage at the WISAG EXPO',
             points: [
               {
                 lead: 'Experiential workshops:',
@@ -346,16 +354,31 @@ export function getSiteStrings(lang: Lang): SiteStrings {
             image: '/images/live/wisag-forumtheater.webp',
             alt: 'Forum theatre workshop on stage at the WISAG EXPO',
           },
-          {
-            tag: 'Artistic project',
-            title: 'Life on Pause',
-            subtitle: 'Theatre & Improvisation',
-            description:
-              'An artistic flagship project blending improvisational theatre, human connection, and stillness — bringing playful lightness and genuine emotional depth to the stage.',
-            image: '/images/live/wissenschaftstheater-buehne.webp',
-            alt: 'Ensemble performing under stage lights',
-          },
         ],
+        featured: {
+          tag: 'Artistic flagship project · Inclusion',
+          title: 'Life on Pause',
+          subtitle: 'Relaxed Performance & inclusion for people with ME/CFS',
+          description:
+            'An artistic theatre and improvisation project designed from the ground up as a Relaxed Performance — actively including people living with ME/CFS and other chronic illnesses instead of shutting them out. Cultural spaces become gentler, more accessible, and emotionally resonant for everyone in the room.',
+          points: [
+            'Relaxed seating with deck chairs, beanbags, and space to lie down or take breaks at any time',
+            'Air purifiers and a calm, low-stimulation lighting and sound atmosphere throughout',
+            'Centering the lived reality of ME/CFS (such as navigating life at Bell Score 50) with empathy and stage craft',
+          ],
+          photos: [
+            {
+              src: '/images/live/life-on-pause-relaxed.webp',
+              alt: 'Theatre auditorium set up for a Relaxed Performance with deck chairs, beanbags, air purifiers, and a bed on stage',
+              caption: 'Relaxed Performance setup: deck chairs, beanbags & air purifiers',
+            },
+            {
+              src: '/images/live/life-on-pause-stage.webp',
+              alt: 'Performer lying on a bed on stage under a projection reading Bell Score 50',
+              caption: 'Stage moment: bringing life at Bell Score 50 to the theatre',
+            },
+          ],
+        },
       },
       about: {
         kicker: 'About Stefan',
@@ -486,8 +509,8 @@ export function getSiteStrings(lang: Lang): SiteStrings {
         {
           eyebrow: 'Applied Improvisation & Serious Games',
           title: 'Mit spielerischer Leichtigkeit inspirieren',
-          image: '/images/live/applied-improv-live.webp',
-          alt: 'Applied Improvisation und Forumtheater live im Workshop',
+          image: '/images/live/wisag-forumtheater.webp',
+          alt: 'Forumtheater-Workshop auf der Bühne der WISAG EXPO',
           points: [
             {
               lead: 'Erlebnisbasierte Workshops:',
@@ -633,16 +656,31 @@ export function getSiteStrings(lang: Lang): SiteStrings {
           image: '/images/live/wisag-forumtheater.webp',
           alt: 'Forumtheater-Workshop auf der Bühne der WISAG EXPO',
         },
-        {
-          tag: 'Künstlerisches Projekt',
-          title: 'Life on Pause',
-          subtitle: 'Theater & Improvisation',
-          description:
-            'Ein künstlerisches Leuchtturmprojekt zwischen Improvisationstheater, Begegnung und Innehalten — mit spielerischer Leichtigkeit und echter Bühnentiefe.',
-          image: '/images/live/wissenschaftstheater-buehne.webp',
-          alt: 'Ensemble im Scheinwerferlicht auf der Theaterbühne',
-        },
       ],
+      featured: {
+        tag: 'Künstlerisches Leuchtturmprojekt · Inklusion',
+        title: 'Life on Pause',
+        subtitle: 'Relaxed Performance & Inklusion von ME/CFS-Betroffenen',
+        description:
+          'Ein künstlerisches Theater- und Improvisationsprojekt, das konsequent als Relaxed Performance gedacht ist und Menschen mit ME/CFS sowie anderen chronischen Erkrankungen aktiv einbezieht. Statt auszugrenzen, schafft der Abend echte Teilhabe, eine reizarme Atmosphäre und spürbares gegenseitiges Verständnis.',
+        points: [
+          'Flexible Sitz- und Liegemöglichkeiten mit Liegestühlen, Sitzsäcken und jederzeitigen Pausen',
+          'Luftfilter im Raum sowie eine bewusste, reizarme Licht- und Tonatmosphäre',
+          'Sichtbarmachen der Lebensrealität von Betroffenen (u. a. Leben mit Bell Score 50) mit Würde und Tiefe',
+        ],
+        photos: [
+          {
+            src: '/images/live/life-on-pause-relaxed.webp',
+            alt: 'Theaterraum eingerichtet als Relaxed Performance mit Liegestühlen, Sitzsäcken, Luftfiltern und Bett auf der Bühne',
+            caption: 'Relaxed Performance: Liegestühle, Sitzsäcke & Luftfilter',
+          },
+          {
+            src: '/images/live/life-on-pause-stage.webp',
+            alt: 'Darstellerin liegt auf einem Bett auf der Bühne unter der Projektion Bell Score 50',
+            caption: 'Bühnenszene: Lebensrealität mit Bell Score 50',
+          },
+        ],
+      },
     },
     about: {
       kicker: 'Über mich & Profil',
