@@ -8,6 +8,7 @@ import WorkshopsTeaser from '../../components/WorkshopsTeaser.astro';
 import AiTheatreSection from '../../components/AiTheatreSection.astro';
 import HighlightsSection from '../../components/HighlightsSection.astro';
 import AboutSection from '../../components/AboutSection.astro';
+import FaqSection from '../../components/FaqSection.astro';
 import ContactSection from '../../components/ContactSection.astro';
 import { buildHomeSchema } from '../../data/schema';
 
@@ -31,5 +32,6 @@ const jsonLd = buildHomeSchema('en');
   <AiTheatreSection lang="en" />
   <HighlightsSection lang="en" />
   <AboutSection lang="en" />
+  <FaqSection lang="en" />
   <ContactSection lang="en" />
 </BaseLayout>

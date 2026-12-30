@@ -1,5 +1,6 @@
 import type { Lang } from './i18n';
 import { getWorkshops, CONTACT_EMAIL } from './workshops';
+import { getFaqItems } from './faq';
 
 const SITE_URL = 'https://stefankollmeier.de';
 const PERSON_ID = `${SITE_URL}/#stefan-kollmeier`;
@@ -61,6 +62,9 @@ function buildPerson(lang: Lang) {
 
 export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
   const isEn = lang === 'en';
+  const pageUrl = isEn ? `${SITE_URL}/en/` : `${SITE_URL}/`;
+  const faqItems = getFaqItems(lang);
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -73,6 +77,12 @@ export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
         email: CONTACT_EMAIL,
         founder: { '@id': PERSON_ID },
         address: sharedAddress,
+        contactPoint: {
+          '@type': 'ContactPoint',
+          email: CONTACT_EMAIL,
+          contactType: 'customer service',
+          availableLanguage: ['German', 'English'],
+        },
         areaServed: [
           { '@type': 'Country', name: 'Deutschland' },
           { '@type': 'Country', name: 'Österreich' },
@@ -80,7 +90,6 @@ export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
           { '@type': 'Place', name: 'DACH' },
           { '@type': 'Place', name: 'Europe' },
         ],
-        availableLanguage: ['de', 'en'],
         knowsAbout: [
           'Organizational Change',
           'Leadership & Team Development',
@@ -144,6 +153,19 @@ export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
         name: 'Stefan Kollmeier',
         inLanguage: ['de', 'en'],
         publisher: { '@id': PERSON_ID },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        inLanguage: isEn ? 'en' : 'de',
+        mainEntity: faqItems.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
       },
     ],
   };
