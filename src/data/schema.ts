@@ -74,6 +74,7 @@ export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
         '@id': SERVICE_ID,
         name: 'Stefan Kollmeier — Leadership, Change, Improv & Science',
         url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/images/logo-rational-verrueckt.png`,
         email: CONTACT_EMAIL,
         founder: { '@id': PERSON_ID },
         address: sharedAddress,
